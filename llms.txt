@@ -62,6 +62,7 @@ Identifiers: [ORCID](https://orcid.org/0000-0002-3158-2539); [RePEc pha418](http
 
 ## Working papers
 
+- [Generative AI boosts productivity across the expertise ladder](https://meta-analysis.cz/ai-productivity/): Working paper as of 2026-12-03.
 - [Weighted Adjustment Instrumental Variable Estimator](https://meta-analysis.cz/waive_ottawa.pdf): Presentation as of 2026-10-08.
 - [The Residual Discontinuity Test for p-Hacking](https://meta-analysis.cz/rdt_chemnitz.pdf): Presentation as of 2026-10-08.
 - [Does Multi-Agent Debate Improve AI Feedback on Research Papers?](https://meta-analysis.cz/debate/): Working paper as of 2026-10-08.
