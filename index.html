@@ -154,7 +154,7 @@ footer a::after { content:""; position:absolute; inset:-11px -6px; }
 .ma-chart .ma-chevron { fill: none; stroke: var(--ma-color); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .ma-chart .ma-point :is(.ma-dot, .ma-focus, .ma-chevron, text) { pointer-events: none; }
 .ma-chart .ma-point .ma-off-value { pointer-events: all; }
-.ma-chart .ma-point:is(:hover, :focus) .ma-dot { r: 9; }
+.ma-chart .ma-point:is(:hover, :focus) .ma-dot { r: 9px; }
 .ma-chart .ma-point:is(:hover, :focus) .ma-focus { opacity: 1; }
 .ma-chart .ma-off-value { fill: var(--ma-grew); font-size: 17px; }
 .ma-chart .ma-phone text { font-size: 18px; }
@@ -695,19 +695,19 @@ footer { flex-wrap:wrap; row-gap:16px; }
 <text class="ma-reference-label" text-anchor="end" x="326" y="369">no change</text>
 <text class="ma-median-label" text-anchor="start" x="90" y="277.24">median −42%</text>
 <line class="ma-axis" x1="70" x2="76" y1="108" y2="108"></line>
-<text class="ma-tick" text-anchor="start" x="4" y="113">−100%</text>
+<text class="ma-tick" text-anchor="end" x="64" y="113">−100%</text>
 <line class="ma-axis" x1="70" x2="76" y1="222" y2="222"></line>
-<text class="ma-tick" text-anchor="start" x="4" y="227">−50%</text>
+<text class="ma-tick" text-anchor="end" x="64" y="227">−50%</text>
 <line class="ma-axis" x1="70" x2="76" y1="336" y2="336"></line>
-<text class="ma-tick" text-anchor="start" x="4" y="341">0%</text>
+<text class="ma-tick" text-anchor="end" x="64" y="341">0%</text>
 <line class="ma-axis" x1="70" x2="76" y1="450" y2="450"></line>
-<text class="ma-tick" text-anchor="start" x="4" y="455">+50%</text>
+<text class="ma-tick" text-anchor="end" x="64" y="455">+50%</text>
 <line class="ma-axis" x1="70" x2="76" y1="564" y2="564"></line>
-<text class="ma-tick" text-anchor="start" x="4" y="569">+100%</text>
+<text class="ma-tick" text-anchor="end" x="64" y="569">+100%</text>
 <line class="ma-axis" x1="70" x2="76" y1="678" y2="678"></line>
-<text class="ma-tick" text-anchor="start" x="4" y="683">+150%</text>
+<text class="ma-tick" text-anchor="end" x="64" y="683">+150%</text>
 <g class="ma-shrank ma-annotation" data-for="eis">
-<line class="ma-leader" x1="157.42" x2="203" y1="110.57" y2="86"></line>
+<line class="ma-leader" x1="182.15" x2="203" y1="108.27" y2="86"></line>
 <text class="ma-label" text-anchor="start" x="212" y="100">intertemporal</text>
 <text class="ma-label" text-anchor="start" x="212" y="124">substitution</text>
 <text class="ma-value" text-anchor="start" x="212" y="148">−97%</text>
@@ -732,15 +732,15 @@ footer { flex-wrap:wrap; row-gap:16px; }
 </g>
 <a aria-label="intertemporal substitution: reported 0.5, corrected 0.0145 (−97%). Whole-literature corrected mean; the 0.3–0.4 on its paper page is for asset holders." class="ma-point ma-shrank" data-pct="-97" data-slug="eis" href="https://meta-analysis.cz/eis/" role="link" tabindex="0">
 <title>intertemporal substitution: reported 0.5, corrected 0.0145 (−97%). Whole-literature corrected mean; the 0.3–0.4 on its paper page is for asset holders.</title>
-<circle class="ma-hit" cx="149.5" cy="114.84" r="13"></circle>
-<circle class="ma-dot" cx="149.5" cy="114.84" r="7.5"></circle>
-<circle class="ma-focus" cx="149.5" cy="114.84" r="11.5"></circle>
-</a>
-<a aria-label="daylight saving time: reported −0.34, corrected −0.01 (−97%)" class="ma-point ma-shrank" data-pct="-97" data-slug="dst" href="https://meta-analysis.cz/dst/" role="link" tabindex="0">
-<title>daylight saving time: reported −0.34, corrected −0.01 (−97%)</title>
 <circle class="ma-hit" cx="176" cy="114.84" r="13"></circle>
 <circle class="ma-dot" cx="176" cy="114.84" r="7.5"></circle>
 <circle class="ma-focus" cx="176" cy="114.84" r="11.5"></circle>
+</a>
+<a aria-label="daylight saving time: reported −0.34, corrected −0.01 (−97%)" class="ma-point ma-shrank" data-pct="-97" data-slug="dst" href="https://meta-analysis.cz/dst/" role="link" tabindex="0">
+<title>daylight saving time: reported −0.34, corrected −0.01 (−97%)</title>
+<circle class="ma-hit" cx="149.5" cy="114.84" r="13"></circle>
+<circle class="ma-dot" cx="149.5" cy="114.84" r="7.5"></circle>
+<circle class="ma-focus" cx="149.5" cy="114.84" r="11.5"></circle>
 </a>
 <a aria-describedby="ma-en-phone-risk-note" aria-label="risk aversion: reported 7.5, corrected 1 (−87%)" class="ma-point ma-shrank" data-pct="-87" data-slug="risk" href="https://meta-analysis.cz/risk/" role="link" tabindex="0">
 <title>risk aversion: reported 7.5, corrected 1 (−87%)</title>
@@ -1022,7 +1022,7 @@ footer { flex-wrap:wrap; row-gap:16px; }
 <circle class="ma-dot" cx="248" cy="723" r="7.5"></circle>
 <circle class="ma-focus" cx="248" cy="723" r="11.5"></circle>
 </a>
-</svg><figcaption>Each dot is one meta-analysis. Most effects shrink (median −42%); some grow. <a href="https://meta-analysis.cz/results/">All results and caveats: meta-analysis.cz/results.</a></figcaption>
+</svg><figcaption>Each dot is one meta-analysis. Most effects shrink (median −42%); some grow. <a href="https://meta-analysis.cz/results/">All results and caveats: <span class="nowrap">meta-analysis.cz/results</span>.</a></figcaption>
 </figure>
 </section>
 <section aria-labelledby="selected-research" class="research">
