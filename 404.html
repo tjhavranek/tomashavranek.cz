@@ -108,6 +108,10 @@ footer a::after { content:""; position:absolute; inset:-11px -6px; }
 .home-link:hover, .home-link:focus-visible { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
 
 @media (max-width:389px){ nav{ column-gap:9px; } }
+
+/* Czech nav: keep it inside the viewport (Dec 2026) */
+@media (min-width:761px) and (max-width:860px){ nav{ gap:16px; padding-inline-end:0; } }
+@media (max-width:359px){ nav{ flex-wrap:wrap; row-gap:2px; } }
 </style>
 <style>
 .ma-chart {

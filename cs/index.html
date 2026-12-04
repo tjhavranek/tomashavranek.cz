@@ -113,6 +113,10 @@ footer a::after { content:""; position:absolute; inset:-11px -6px; }
 .home-link:hover, .home-link:focus-visible { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
 
 @media (max-width:389px){ nav{ column-gap:9px; } }
+
+/* Czech nav: keep it inside the viewport (Dec 2026) */
+@media (min-width:761px) and (max-width:860px){ nav{ gap:16px; padding-inline-end:0; } }
+@media (max-width:359px){ nav{ flex-wrap:wrap; row-gap:2px; } }
 </style>
 <style>
 .ma-chart {
@@ -363,9 +367,10 @@ footer { flex-wrap:wrap; row-gap:16px; }
 <text class="ma-value" text-anchor="start" x="40" y="116">−97 %</text>
 </g>
 <g class="ma-shrank ma-annotation" data-for="beauty">
-<line class="ma-leader" x1="156.6" x2="264" y1="236.25" y2="253"></line>
-<text class="ma-label" text-anchor="start" x="274" y="257">prémie za krásu</text>
-<text class="ma-value" text-anchor="start" x="274" y="283">−66 %</text>
+<line class="ma-leader" x1="138.92" x2="107" y1="232.95" y2="226"></line>
+<text class="ma-label" text-anchor="start" x="40" y="230">prémie</text>
+<text class="ma-label" text-anchor="start" x="40" y="256">za krásu</text>
+<text class="ma-value" text-anchor="start" x="40" y="282">−66 %</text>
 </g>
 <g class="ma-grew ma-annotation" data-for="finance_growth">
 <line class="ma-leader" x1="465.16" x2="481" y1="164.85" y2="131"></line>
@@ -703,10 +708,10 @@ footer { flex-wrap:wrap; row-gap:16px; }
 <text class="ma-value" text-anchor="start" x="212" y="140">−97 %</text>
 </g>
 <g class="ma-shrank ma-annotation" data-for="beauty">
-<line class="ma-leader" x1="247.13" x2="252" y1="194.32" y2="217"></line>
-<text class="ma-label" text-anchor="start" x="255" y="232">prémie</text>
-<text class="ma-label" text-anchor="start" x="255" y="256">za krásu</text>
-<text class="ma-value" text-anchor="start" x="255" y="280">−66 %</text>
+<line class="ma-leader" x1="247.33" x2="259" y1="194.27" y2="243"></line>
+<text class="ma-label" text-anchor="start" x="255" y="262">prémie</text>
+<text class="ma-label" text-anchor="start" x="255" y="286">za krásu</text>
+<text class="ma-value" text-anchor="start" x="255" y="310">−66 %</text>
 </g>
 <g class="ma-grew ma-annotation" data-for="finance_growth">
 <line class="ma-leader" x1="189" x2="221" y1="411.41" y2="412"></line>
