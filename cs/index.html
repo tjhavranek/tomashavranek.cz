@@ -138,6 +138,7 @@ footer a::after { content:""; position:absolute; inset:-11px -6px; }
 .ma-chart .ma-grew { --ma-color: var(--ma-grew); }
 .ma-chart .ma-unchanged { --ma-color: var(--ma-neutral); }
 .ma-chart .ma-legend circle { fill: var(--ma-color); }
+.ma-chart .ma-legend circle.ma-flip-ring { fill: #fff; }
 .ma-chart .ma-legend text { fill: var(--ma-grey); }
 .ma-chart .ma-guide { stroke: var(--ma-neutral); stroke-width: 1; }
 .ma-chart .ma-median { stroke: var(--ma-shrank); stroke-width: 1; stroke-dasharray: 3 4; }
@@ -150,11 +151,15 @@ footer a::after { content:""; position:absolute; inset:-11px -6px; }
 .ma-chart .ma-point { cursor: pointer; outline: none; text-decoration: none; }
 .ma-chart .ma-hit { fill: transparent; pointer-events: all; }
 .ma-chart .ma-dot { fill: var(--ma-color); }
+.ma-chart .ma-flip-ring { fill: #fff; stroke: var(--ma-color); }
+.ma-chart .ma-flip-fill { fill: var(--ma-color); }
+.ma-chart .ma-flip { transform-box: fill-box; transform-origin: center; }
 .ma-chart .ma-focus { fill: none; stroke: var(--ma-ink); stroke-width: 1.8; opacity: 0; }
 .ma-chart .ma-chevron { fill: none; stroke: var(--ma-color); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.ma-chart .ma-point :is(.ma-dot, .ma-focus, .ma-chevron, text) { pointer-events: none; }
+.ma-chart .ma-point :is(.ma-dot, .ma-focus, .ma-chevron, .ma-flip, text) { pointer-events: none; }
 .ma-chart .ma-point .ma-off-value { pointer-events: all; }
 .ma-chart .ma-point:is(:hover, :focus) .ma-dot { r: 9px; }
+.ma-chart .ma-point:is(:hover, :focus) .ma-flip { transform: scale(1.2); }
 .ma-chart .ma-point:is(:hover, :focus) .ma-focus { opacity: 1; }
 .ma-chart .ma-off-value { fill: var(--ma-grew); font-size: 17px; }
 .ma-chart .ma-phone text { font-size: 18px; }
@@ -313,7 +318,7 @@ footer { flex-wrap:wrap; row-gap:16px; }
       "Economics"
     ]
   },
-  "dateModified": "2026-12-09"
+  "dateModified": "2026-12-16"
 }</script></head>
 <body>
 <a class="skip" href="#main">Přejít k obsahu</a>
@@ -330,23 +335,24 @@ footer { flex-wrap:wrap; row-gap:16px; }
 <div>
 <p class="statement">Jsem ekonom a <span class="nowrap">meta-analýzou</span> zjišťuji, jak se závěry výzkumu změní, když odhady očistíme o vliv selektivního zveřejňování a o zkreslení dané designem studií.</p>
 </div>
-<figure class="ma-chart" data-snapshot="2026-12-04" lang="cs">
+<figure class="ma-chart" data-snapshot="2026-12-16" lang="cs">
 <p class="chart-heading">Jak naše meta-analýzy opravily publikované výsledky</p>
 
 
 <svg aria-describedby="ma-cs-desktop-desc" aria-labelledby="ma-cs-desktop-title" class="ma-desktop" height="360" lang="cs" role="group" viewbox="0 0 980 360" width="980" xmlns="http://www.w3.org/2000/svg">
 <title id="ma-cs-desktop-title">Jak naše meta-analýzy opravily publikované výsledky</title>
-<desc id="ma-cs-desktop-desc">44 meta-analýz. Změna absolutní hodnoty odhadu: 100 × (|korigovaný odhad| / |publikovaný odhad| − 1). 31 odhadů se přiblížilo nule, 11 se od ní vzdálilo a dva jsou zobrazeny beze změny. Medián −42 %. Tři body leží mimo zobrazený rozsah osy: cenová záhada +394 %, strukturální reformy +631 %, vliv přímých zahraničních investic na produktivitu v Česku +826 %. Determinanty přelévání přímých zahraničních investic a tvorba spotřebních návyků jsou podle metodiky zdrojové studie umístěny na nule. Každý bod odkazuje na článek. Vodorovná poloha vyjadřuje změnu; svislé rozložení nemá význam. Stav k 4. prosince 2026.</desc>
+<desc id="ma-cs-desktop-desc">48 meta-analýz. Změna absolutní hodnoty odhadu: 100 × (|korigovaný odhad| / |publikovaný odhad| − 1). 36 odhadů se přiblížilo nule, 10 se od ní vzdálilo a 2 jsou zobrazeny beze změny. Medián −46 %. Mimo zobrazený rozsah osy leží 3 body: cenová záhada +394 %, strukturální reformy +631 %, vliv přímých zahraničních investic na produktivitu v Česku +826 %. Determinanty přelévání přímých zahraničních investic a tvorba spotřebních návyků jsou podle metodiky zdrojové studie umístěny na nule. U 5 výsledků korekce obrátila znaménko; jsou zakresleny napůl vyplněnými body. Každý bod odkazuje na článek. Vodorovná poloha vyjadřuje změnu; svislé rozložení nemá význam. Stav k 16. prosince 2026.</desc>
 <g class="ma-legend">
-<g class="ma-shrank"><circle cx="616" cy="20" r="3.5"></circle><text class="ma-legend-word" text-anchor="start" x="626" y="25">zmenšil se</text></g>
-<g class="ma-grew"><circle cx="738" cy="20" r="3.5"></circle><text class="ma-legend-word" text-anchor="start" x="748" y="25">zvětšil se</text></g>
-<g class="ma-unchanged"><circle cx="850" cy="20" r="3.5"></circle><text class="ma-legend-word" text-anchor="start" x="860" y="25">beze změny</text></g>
+<g class="ma-shrank"><circle cx="454" cy="20" r="3.5"></circle><text class="ma-legend-word" text-anchor="start" x="464" y="25">zmenšil se</text></g>
+<g class="ma-grew"><circle cx="584" cy="20" r="3.5"></circle><text class="ma-legend-word" text-anchor="start" x="594" y="25">zvětšil se</text></g>
+<g class="ma-unchanged"><circle cx="714" cy="20" r="3.5"></circle><text class="ma-legend-word" text-anchor="start" x="724" y="25">beze změny</text></g>
+<g class="ma-unchanged ma-legend-flip"><g class="ma-flip"><circle class="ma-flip-ring" cx="842" cy="20" r="3.6" stroke-width="0.8"></circle><path class="ma-flip-fill" d="M 842 16 A 4 4 0 0 0 842 24 Z"></path></g><text class="ma-legend-word" text-anchor="start" x="852" y="25">obrátil znaménko</text></g>
 </g>
 <line class="ma-axis" x1="40" x2="832" y1="296" y2="296"></line>
 <line class="ma-guide" x1="356.8" x2="356.8" y1="43" y2="296"></line>
-<line class="ma-median" x1="223.74" x2="223.74" y1="43" y2="296"></line>
+<line class="ma-median" x1="211.07" x2="211.07" y1="43" y2="296"></line>
 <text class="ma-reference-label" text-anchor="middle" x="356.8" y="25">beze změny</text>
-<text class="ma-median-label" text-anchor="middle" x="223.74" y="25">medián −42 %</text>
+<text class="ma-median-label" text-anchor="middle" x="211.07" y="25">medián −46 %</text>
 <line class="ma-axis" x1="40" x2="40" y1="296" y2="302"></line>
 <text class="ma-tick" text-anchor="middle" x="40" y="322">−100 %</text>
 <line class="ma-axis" x1="198.4" x2="198.4" y1="296" y2="302"></line>
@@ -360,44 +366,44 @@ footer { flex-wrap:wrap; row-gap:16px; }
 <line class="ma-axis" x1="832" x2="832" y1="296" y2="302"></line>
 <text class="ma-tick" text-anchor="middle" x="832" y="322">+150 %</text>
 <text class="ma-axis-title" text-anchor="start" x="40" y="350">Změna oproti průměrnému publikovanému odhadu (%)</text>
-<g class="ma-shrank ma-annotation" data-for="eis">
-<line class="ma-leader" x1="55.7" x2="68" y1="139.97" y2="127"></line>
-<text class="ma-label" text-anchor="start" x="40" y="64">mezičasová</text>
-<text class="ma-label" text-anchor="start" x="40" y="90">substituce</text>
-<text class="ma-value" text-anchor="start" x="40" y="116">−97 %</text>
-</g>
 <g class="ma-shrank ma-annotation" data-for="beauty">
-<line class="ma-leader" x1="139.13" x2="107" y1="232.15" y2="222"></line>
-<text class="ma-label" text-anchor="start" x="40" y="226">prémie</text>
-<text class="ma-label" text-anchor="start" x="40" y="252">za krásu</text>
-<text class="ma-value" text-anchor="start" x="40" y="278">−66 %</text>
+<line class="ma-leader" x1="140.84" x2="98" y1="136.18" y2="100"></line>
+<text class="ma-label" text-anchor="start" x="40" y="52">prémie</text>
+<text class="ma-label" text-anchor="start" x="40" y="78">za krásu</text>
+<text class="ma-value" text-anchor="start" x="40" y="104">−66 %</text>
+</g>
+<g class="ma-shrank ma-annotation" data-for="eis">
+<line class="ma-leader" x1="248.75" x2="247" y1="156.26" y2="110"></line>
+<text class="ma-label" text-anchor="start" x="222" y="52">mezičasová</text>
+<text class="ma-label" text-anchor="start" x="222" y="78">substituce</text>
+<text class="ma-value" text-anchor="start" x="222" y="104">−34 %</text>
 </g>
 <g class="ma-grew ma-annotation" data-for="finance_growth">
-<line class="ma-leader" x1="464.58" x2="481" y1="164.6" y2="122"></line>
-<text class="ma-label" text-anchor="start" x="475" y="90">finance a růst</text>
-<text class="ma-value" text-anchor="start" x="475" y="116">+33 %</text>
-</g>
-<g class="ma-grew ma-annotation" data-for="skill">
-<line class="ma-leader" x1="739.03" x2="711" y1="180.92" y2="233"></line>
-<text class="ma-label" text-anchor="start" x="662" y="252">substituce podle kvalifikace</text>
-<text class="ma-value" text-anchor="start" x="662" y="278">+122 %</text>
+<line class="ma-leader" x1="464.02" x2="481" y1="164.41" y2="110"></line>
+<text class="ma-label" text-anchor="start" x="475" y="78">finance a růst</text>
+<text class="ma-value" text-anchor="start" x="475" y="104">+33 %</text>
 </g>
 <g class="ma-grew ma-annotation" data-for="spillovers">
 <line class="ma-leader" x1="380.29" x2="388" y1="181.9" y2="234"></line>
 <text class="ma-label" text-anchor="start" x="392" y="252">vertikální přelévání PZI</text>
 <text class="ma-value" text-anchor="start" x="392" y="278">+7 %</text>
 </g>
-<a aria-label="mezičasová substituce: publikovaný odhad 0,5, korigovaný odhad 0,0145 (−97 %). Korigovaný průměr celé literatury; odhad 0,3–0,4 na stránce článku platí pro držitele aktiv." class="ma-point ma-shrank" data-pct="-97" data-slug="eis" href="https://meta-analysis.cz/eis/" role="link" tabindex="0">
-<title>mezičasová substituce: publikovaný odhad 0,5, korigovaný odhad 0,0145 (−97 %). Korigovaný průměr celé literatury; odhad 0,3–0,4 na stránce článku platí pro držitele aktiv.</title>
-<circle class="ma-hit" cx="49.5" cy="146.5" r="13"></circle>
-<circle class="ma-dot" cx="49.5" cy="146.5" r="7.5"></circle>
-<circle class="ma-focus" cx="49.5" cy="146.5" r="11.5"></circle>
+<g class="ma-grew ma-annotation" data-for="skill">
+<line class="ma-leader" x1="739.03" x2="711" y1="180.92" y2="233"></line>
+<text class="ma-label" text-anchor="start" x="662" y="252">substituce podle kvalifikace</text>
+<text class="ma-value" text-anchor="start" x="662" y="278">+122 %</text>
+</g>
+<a aria-label="sociální srovnávání jako technika změny chování: publikovaný odhad 0,17, korigovaný odhad 0 (−100 %)" class="ma-point ma-shrank" data-pct="-100" data-slug="social_comparison" href="https://meta-analysis.cz/social_comparison/" role="link" tabindex="0">
+<title>sociální srovnávání jako technika změny chování: publikovaný odhad 0,17, korigovaný odhad 0 (−100 %)</title>
+<circle class="ma-hit" cx="40" cy="173" r="13"></circle>
+<circle class="ma-dot" cx="40" cy="173" r="7.5"></circle>
+<circle class="ma-focus" cx="40" cy="173" r="11.5"></circle>
 </a>
 <a aria-label="letní čas: publikovaný odhad −0,34, korigovaný odhad −0,01 (−97 %)" class="ma-point ma-shrank" data-pct="-97" data-slug="dst" href="https://meta-analysis.cz/dst/" role="link" tabindex="0">
 <title>letní čas: publikovaný odhad −0,34, korigovaný odhad −0,01 (−97 %)</title>
-<circle class="ma-hit" cx="49.5" cy="173" r="13"></circle>
-<circle class="ma-dot" cx="49.5" cy="173" r="7.5"></circle>
-<circle class="ma-focus" cx="49.5" cy="173" r="11.5"></circle>
+<circle class="ma-hit" cx="49.5" cy="148.26" r="13"></circle>
+<circle class="ma-dot" cx="49.5" cy="148.26" r="7.5"></circle>
+<circle class="ma-focus" cx="49.5" cy="148.26" r="11.5"></circle>
 </a>
 <a aria-describedby="ma-cs-desktop-risk-note" aria-label="averze k riziku: publikovaný odhad 7,5, korigovaný odhad 1 (−87 %)" class="ma-point ma-shrank" data-pct="-87" data-slug="risk" href="https://meta-analysis.cz/risk/" role="link" tabindex="0">
 <title>averze k riziku: publikovaný odhad 7,5, korigovaný odhad 1 (−87 %)</title>
@@ -406,104 +412,128 @@ footer { flex-wrap:wrap; row-gap:16px; }
 <circle class="ma-dot" cx="81.18" cy="173" r="7.5"></circle>
 <circle class="ma-focus" cx="81.18" cy="173" r="11.5"></circle>
 </a>
-<a aria-describedby="ma-cs-desktop-education-note" aria-label="školné a účast na vysokoškolském studiu: publikovaný odhad −0,19, korigovaný odhad −0,037 (−81 %)" class="ma-point ma-shrank" data-pct="-81" data-slug="education" href="https://meta-analysis.cz/education/" role="link" tabindex="0">
-<title>školné a účast na vysokoškolském studiu: publikovaný odhad −0,19, korigovaný odhad −0,037 (−81 %)</title>
+<a aria-describedby="ma-cs-desktop-scc-note" aria-label="společenské náklady uhlíku: publikovaný odhad 411, korigovaný odhad 67 (−84 %)" class="ma-point ma-shrank" data-pct="-84" data-slug="scc" href="https://meta-analysis.cz/scc/" role="link" tabindex="0">
+<title>společenské náklady uhlíku: publikovaný odhad 411, korigovaný odhad 67 (−84 %)</title>
+<desc id="ma-cs-desktop-scc-note">Přibližné srovnání; podrobnosti v odkazovaném článku.</desc>
+<circle class="ma-hit" cx="90.69" cy="148.26" r="13"></circle>
+<circle class="ma-dot" cx="90.69" cy="148.26" r="7.5"></circle>
+<circle class="ma-focus" cx="90.69" cy="148.26" r="11.5"></circle>
+</a>
+<a aria-describedby="ma-cs-desktop-education-note" aria-label="školné a účast na vysokoškolském studiu: publikovaný odhad −0,171, korigovaný odhad −0,037 (−78 %)" class="ma-point ma-shrank" data-pct="-78" data-slug="education" href="https://meta-analysis.cz/education/" role="link" tabindex="0">
+<title>školné a účast na vysokoškolském studiu: publikovaný odhad −0,171, korigovaný odhad −0,037 (−78 %)</title>
 <desc id="ma-cs-desktop-education-note">Přibližné srovnání; podrobnosti v odkazovaném článku.</desc>
-<circle class="ma-hit" cx="100.19" cy="154.53" r="13"></circle>
-<circle class="ma-dot" cx="100.19" cy="154.53" r="7.5"></circle>
-<circle class="ma-focus" cx="100.19" cy="154.53" r="11.5"></circle>
+<circle class="ma-hit" cx="109.7" cy="199.5" r="13"></circle>
+<circle class="ma-dot" cx="109.7" cy="199.5" r="7.5"></circle>
+<circle class="ma-focus" cx="109.7" cy="199.5" r="11.5"></circle>
+</a>
+<a aria-label="alfa hedgeových fondů v posledních letech: publikovaný odhad 0,362, korigovaný odhad −0,079 (−78 %). Korekce obrátila znaménko." class="ma-point ma-shrank" data-pct="-78" data-slug="alphas" href="https://meta-analysis.cz/alphas/" role="link" tabindex="0">
+<title>alfa hedgeových fondů v posledních letech: publikovaný odhad 0,362, korigovaný odhad −0,079 (−78 %). Korekce obrátila znaménko.</title>
+<circle class="ma-hit" cx="109.7" cy="173" r="13"></circle>
+<g class="ma-flip"><circle class="ma-flip-ring" cx="109.7" cy="173" r="6.75" stroke-width="1.5"></circle><path class="ma-flip-fill" d="M 109.7 165.5 A 7.5 7.5 0 0 0 109.7 180.5 Z"></path></g>
+<circle class="ma-focus" cx="109.7" cy="173" r="11.5"></circle>
 </a>
 <a aria-describedby="ma-cs-desktop-euro-note" aria-label="euro a mezinárodní obchod: publikovaný odhad 0,038, korigovaný odhad 0,00899 (−76 %)" class="ma-point ma-shrank" data-pct="-76" data-slug="euro" href="https://meta-analysis.cz/euro/" role="link" tabindex="0">
 <title>euro a mezinárodní obchod: publikovaný odhad 0,038, korigovaný odhad 0,00899 (−76 %)</title>
 <desc id="ma-cs-desktop-euro-note">Přibližné srovnání; podrobnosti v odkazovaném článku.</desc>
-<circle class="ma-hit" cx="116.03" cy="175.78" r="13"></circle>
-<circle class="ma-dot" cx="116.03" cy="175.78" r="7.5"></circle>
-<circle class="ma-focus" cx="116.03" cy="175.78" r="11.5"></circle>
+<circle class="ma-hit" cx="116.03" cy="140.52" r="13"></circle>
+<circle class="ma-dot" cx="116.03" cy="140.52" r="7.5"></circle>
+<circle class="ma-focus" cx="116.03" cy="140.52" r="11.5"></circle>
+</a>
+<a aria-label="kapitál centrální banky a inflace: publikovaný odhad −0,14, korigovaný odhad −0,039 (−72 %)" class="ma-point ma-shrank" data-pct="-72" data-slug="cbequity" href="https://meta-analysis.cz/cbequity/" role="link" tabindex="0">
+<title>kapitál centrální banky a inflace: publikovaný odhad −0,14, korigovaný odhad −0,039 (−72 %)</title>
+<circle class="ma-hit" cx="128.7" cy="217.97" r="13"></circle>
+<circle class="ma-dot" cx="128.7" cy="217.97" r="7.5"></circle>
+<circle class="ma-focus" cx="128.7" cy="217.97" r="11.5"></circle>
 </a>
 <a aria-label="nadměrná citlivost spotřeby na příjem: publikovaný odhad 0,37, korigovaný odhad 0,11 (−70 %)" class="ma-point ma-shrank" data-pct="-70" data-slug="excess_sensitivity" href="https://meta-analysis.cz/excess_sensitivity/" role="link" tabindex="0">
 <title>nadměrná citlivost spotřeby na příjem: publikovaný odhad 0,37, korigovaný odhad 0,11 (−70 %)</title>
-<circle class="ma-hit" cx="135.04" cy="157.31" r="13"></circle>
-<circle class="ma-dot" cx="135.04" cy="157.31" r="7.5"></circle>
-<circle class="ma-focus" cx="135.04" cy="157.31" r="11.5"></circle>
-</a>
-<a aria-describedby="ma-cs-desktop-scc-note" aria-label="společenské náklady uhlíku: publikovaný odhad 411, korigovaný odhad 134 (−67 %)" class="ma-point ma-shrank" data-pct="-67" data-slug="scc" href="https://meta-analysis.cz/scc/" role="link" tabindex="0">
-<title>společenské náklady uhlíku: publikovaný odhad 411, korigovaný odhad 134 (−67 %)</title>
-<desc id="ma-cs-desktop-scc-note">Přibližné srovnání; podrobnosti v odkazovaném článku.</desc>
-<circle class="ma-hit" cx="144.54" cy="208.55" r="13"></circle>
-<circle class="ma-dot" cx="144.54" cy="208.55" r="7.5"></circle>
-<circle class="ma-focus" cx="144.54" cy="208.55" r="11.5"></circle>
-</a>
-<a aria-label="substituce kapitálu a práce: publikovaný odhad 0,9, korigovaný odhad 0,3 (−67 %)" class="ma-point ma-shrank" data-pct="-67" data-slug="sigma" href="https://meta-analysis.cz/sigma/" role="link" tabindex="0">
-<title>substituce kapitálu a práce: publikovaný odhad 0,9, korigovaný odhad 0,3 (−67 %)</title>
-<circle class="ma-hit" cx="144.54" cy="132.58" r="13"></circle>
-<circle class="ma-dot" cx="144.54" cy="132.58" r="7.5"></circle>
-<circle class="ma-focus" cx="144.54" cy="132.58" r="11.5"></circle>
+<circle class="ma-hit" cx="135.04" cy="165.26" r="13"></circle>
+<circle class="ma-dot" cx="135.04" cy="165.26" r="7.5"></circle>
+<circle class="ma-focus" cx="135.04" cy="165.26" r="11.5"></circle>
 </a>
 <a aria-label="prokletí přírodních zdrojů: publikovaný odhad −0,078, korigovaný odhad 0,026 (−67 %). Korekce obrátila znaménko." class="ma-point ma-shrank" data-pct="-67" data-slug="resource_curse" href="https://meta-analysis.cz/resource_curse/" role="link" tabindex="0">
 <title>prokletí přírodních zdrojů: publikovaný odhad −0,078, korigovaný odhad 0,026 (−67 %). Korekce obrátila znaménko.</title>
-<circle class="ma-hit" cx="144.54" cy="182.05" r="13"></circle>
-<circle class="ma-dot" cx="144.54" cy="182.05" r="7.5"></circle>
-<circle class="ma-focus" cx="144.54" cy="182.05" r="11.5"></circle>
+<circle class="ma-hit" cx="144.54" cy="190" r="13"></circle>
+<g class="ma-flip"><circle class="ma-flip-ring" cx="144.54" cy="190" r="6.75" stroke-width="1.5"></circle><path class="ma-flip-fill" d="M 144.54 182.5 A 7.5 7.5 0 0 0 144.54 197.5 Z"></path></g>
+<circle class="ma-focus" cx="144.54" cy="190" r="11.5"></circle>
 </a>
 <a aria-label="výnosová prémie malých firem: publikovaný odhad 5,08, korigovaný odhad 1,72 (−66 %)" class="ma-point ma-shrank" data-pct="-66" data-slug="size" href="https://meta-analysis.cz/size/" role="link" tabindex="0">
 <title>výnosová prémie malých firem: publikovaný odhad 5,08, korigovaný odhad 1,72 (−66 %)</title>
-<circle class="ma-hit" cx="147.71" cy="106.27" r="13"></circle>
-<circle class="ma-dot" cx="147.71" cy="106.27" r="7.5"></circle>
-<circle class="ma-focus" cx="147.71" cy="106.27" r="11.5"></circle>
+<circle class="ma-hit" cx="147.71" cy="115.48" r="13"></circle>
+<circle class="ma-dot" cx="147.71" cy="115.48" r="7.5"></circle>
+<circle class="ma-focus" cx="147.71" cy="115.48" r="11.5"></circle>
 </a>
 <a aria-label="mzdová prémie za krásu: publikovaný odhad 5, korigovaný odhad 1,7 (−66 %). Hlavní výsledek článku, který zohledňuje i měřené kognitivní schopnosti." class="ma-point ma-shrank" data-pct="-66" data-slug="beauty" href="https://meta-analysis.cz/beauty/" role="link" tabindex="0">
 <title>mzdová prémie za krásu: publikovaný odhad 5, korigovaný odhad 1,7 (−66 %). Hlavní výsledek článku, který zohledňuje i měřené kognitivní schopnosti.</title>
-<circle class="ma-hit" cx="147.71" cy="234.86" r="13"></circle>
-<circle class="ma-dot" cx="147.71" cy="234.86" r="7.5"></circle>
-<circle class="ma-focus" cx="147.71" cy="234.86" r="11.5"></circle>
+<circle class="ma-hit" cx="147.71" cy="141.98" r="13"></circle>
+<circle class="ma-dot" cx="147.71" cy="141.98" r="7.5"></circle>
+<circle class="ma-focus" cx="147.71" cy="141.98" r="11.5"></circle>
 </a>
 <a aria-describedby="ma-cs-desktop-gasoline-note" aria-label="příjmová elasticita poptávky po benzinu: publikovaný odhad 0,28, korigovaný odhad 0,1 (−64 %)" class="ma-point ma-shrank" data-pct="-64" data-slug="gasoline" href="https://meta-analysis.cz/gasoline/" role="link" tabindex="0">
 <title>příjmová elasticita poptávky po benzinu: publikovaný odhad 0,28, korigovaný odhad 0,1 (−64 %)</title>
 <desc id="ma-cs-desktop-gasoline-note">Přibližné srovnání; podrobnosti v odkazovaném článku.</desc>
-<circle class="ma-hit" cx="154.05" cy="260.6" r="13"></circle>
-<circle class="ma-dot" cx="154.05" cy="260.6" r="7.5"></circle>
-<circle class="ma-focus" cx="154.05" cy="260.6" r="11.5"></circle>
+<circle class="ma-hit" cx="154.05" cy="225.71" r="13"></circle>
+<circle class="ma-dot" cx="154.05" cy="225.71" r="7.5"></circle>
+<circle class="ma-focus" cx="154.05" cy="225.71" r="11.5"></circle>
+</a>
+<a aria-label="substituce kapitálu a práce: publikovaný odhad 0,8, korigovaný odhad 0,3 (−62 %)" class="ma-point ma-shrank" data-pct="-62" data-slug="sigma" href="https://meta-analysis.cz/sigma/" role="link" tabindex="0">
+<title>substituce kapitálu a práce: publikovaný odhad 0,8, korigovaný odhad 0,3 (−62 %)</title>
+<circle class="ma-hit" cx="160.38" cy="92.21" r="13"></circle>
+<circle class="ma-dot" cx="160.38" cy="92.21" r="7.5"></circle>
+<circle class="ma-focus" cx="160.38" cy="92.21" r="11.5"></circle>
 </a>
 <a aria-describedby="ma-cs-desktop-remittances-note" aria-label="remitence a hospodářský růst: publikovaný odhad 0,103, korigovaný odhad 0,039 (−62 %)" class="ma-point ma-shrank" data-pct="-62" data-slug="remittances" href="https://meta-analysis.cz/remittances/" role="link" tabindex="0">
 <title>remitence a hospodářský růst: publikovaný odhad 0,103, korigovaný odhad 0,039 (−62 %)</title>
 <desc id="ma-cs-desktop-remittances-note">Přibližné srovnání; podrobnosti v odkazovaném článku.</desc>
-<circle class="ma-hit" cx="160.38" cy="82.99" r="13"></circle>
-<circle class="ma-dot" cx="160.38" cy="82.99" r="7.5"></circle>
-<circle class="ma-focus" cx="160.38" cy="82.99" r="11.5"></circle>
+<circle class="ma-hit" cx="160.38" cy="251.44" r="13"></circle>
+<circle class="ma-dot" cx="160.38" cy="251.44" r="7.5"></circle>
+<circle class="ma-focus" cx="160.38" cy="251.44" r="11.5"></circle>
 </a>
 <a aria-describedby="ma-cs-desktop-correlations-note" aria-label="zkreslení meta-analýz korelací: publikovaný odhad 0,128, korigovaný odhad 0,05 (−61 %)" class="ma-point ma-shrank" data-pct="-61" data-slug="correlations" href="https://meta-analysis.cz/correlations/" role="link" tabindex="0">
 <title>zkreslení meta-analýz korelací: publikovaný odhad 0,128, korigovaný odhad 0,05 (−61 %)</title>
 <desc id="ma-cs-desktop-correlations-note">Přibližné srovnání; podrobnosti v odkazovaném článku.</desc>
-<circle class="ma-hit" cx="163.55" cy="163.59" r="13"></circle>
-<circle class="ma-dot" cx="163.55" cy="163.59" r="7.5"></circle>
-<circle class="ma-focus" cx="163.55" cy="163.59" r="11.5"></circle>
+<circle class="ma-hit" cx="163.55" cy="171.53" r="13"></circle>
+<circle class="ma-dot" cx="163.55" cy="171.53" r="7.5"></circle>
+<circle class="ma-focus" cx="163.55" cy="171.53" r="11.5"></circle>
+</a>
+<a aria-label="Frischova elasticita nabídky práce: publikovaný odhad 0,5, korigovaný odhad 0,2 (−60 %)" class="ma-point ma-shrank" data-pct="-60" data-slug="frisch" href="https://meta-analysis.cz/frisch/" role="link" tabindex="0">
+<title>Frischova elasticita nabídky práce: publikovaný odhad 0,5, korigovaný odhad 0,2 (−60 %)</title>
+<circle class="ma-hit" cx="166.72" cy="277.17" r="13"></circle>
+<circle class="ma-dot" cx="166.72" cy="277.17" r="7.5"></circle>
+<circle class="ma-focus" cx="166.72" cy="277.17" r="11.5"></circle>
 </a>
 <a aria-label="diskontní sazby: publikovaný odhad 0,8, korigovaný odhad 0,33 (−59 %)" class="ma-point ma-shrank" data-pct="-59" data-slug="discrate" href="https://meta-analysis.cz/discrate/" role="link" tabindex="0">
 <title>diskontní sazby: publikovaný odhad 0,8, korigovaný odhad 0,33 (−59 %)</title>
-<circle class="ma-hit" cx="169.89" cy="189.8" r="13"></circle>
-<circle class="ma-dot" cx="169.89" cy="189.8" r="7.5"></circle>
-<circle class="ma-focus" cx="169.89" cy="189.8" r="11.5"></circle>
+<circle class="ma-hit" cx="169.89" cy="197.74" r="13"></circle>
+<circle class="ma-dot" cx="169.89" cy="197.74" r="7.5"></circle>
+<circle class="ma-focus" cx="169.89" cy="197.74" r="11.5"></circle>
 </a>
-<a aria-describedby="ma-cs-desktop-esg-note" aria-label="genderová rozmanitost a ESG: publikovaný odhad 0,28, korigovaný odhad 0,125 (−55 %)" class="ma-point ma-shrank" data-pct="-55" data-slug="esg" href="https://meta-analysis.cz/esg/" role="link" tabindex="0">
-<title>genderová rozmanitost a ESG: publikovaný odhad 0,28, korigovaný odhad 0,125 (−55 %)</title>
-<desc id="ma-cs-desktop-esg-note">Přibližné srovnání; podrobnosti v odkazovaném článku.</desc>
-<circle class="ma-hit" cx="182.56" cy="145.12" r="13"></circle>
-<circle class="ma-dot" cx="182.56" cy="145.12" r="7.5"></circle>
-<circle class="ma-focus" cx="182.56" cy="145.12" r="11.5"></circle>
+<a aria-label="publikační zkreslení u přelévání přímých zahraničních investic: publikovaný odhad 0,27, korigovaný odhad 0,12 (−56 %)" class="ma-point ma-shrank" data-pct="-56" data-slug="spillovers_bias" href="https://meta-analysis.cz/spillovers_bias/" role="link" tabindex="0">
+<title>publikační zkreslení u přelévání přímých zahraničních investic: publikovaný odhad 0,27, korigovaný odhad 0,12 (−56 %)</title>
+<circle class="ma-hit" cx="179.39" cy="150.28" r="13"></circle>
+<circle class="ma-dot" cx="179.39" cy="150.28" r="7.5"></circle>
+<circle class="ma-focus" cx="179.39" cy="150.28" r="11.5"></circle>
 </a>
 <a aria-describedby="ma-cs-desktop-gasoline_price-note" aria-label="cenová elasticita poptávky po benzinu: publikovaný odhad −0,691, korigovaný odhad −0,31 (−55 %)" class="ma-point ma-shrank" data-pct="-55" data-slug="gasoline_price" href="https://meta-analysis.cz/gasoline_price/" role="link" tabindex="0">
 <title>cenová elasticita poptávky po benzinu: publikovaný odhad −0,691, korigovaný odhad −0,31 (−55 %)</title>
 <desc id="ma-cs-desktop-gasoline_price-note">Přibližné srovnání; podrobnosti v odkazovaném článku.</desc>
-<circle class="ma-hit" cx="182.56" cy="213.07" r="13"></circle>
-<circle class="ma-dot" cx="182.56" cy="213.07" r="7.5"></circle>
-<circle class="ma-focus" cx="182.56" cy="213.07" r="11.5"></circle>
+<circle class="ma-hit" cx="182.56" cy="221.01" r="13"></circle>
+<circle class="ma-dot" cx="182.56" cy="221.01" r="7.5"></circle>
+<circle class="ma-focus" cx="182.56" cy="221.01" r="11.5"></circle>
 </a>
 <a aria-describedby="ma-cs-desktop-exercise-note" aria-label="fyzická aktivita a kognitivní schopnosti: publikovaný odhad 0,451, korigovaný odhad 0,208 (−54 %)" class="ma-point ma-shrank" data-pct="-54" data-slug="exercise" href="https://meta-analysis.cz/exercise/" role="link" tabindex="0">
 <title>fyzická aktivita a kognitivní schopnosti: publikovaný odhad 0,451, korigovaný odhad 0,208 (−54 %)</title>
 <desc id="ma-cs-desktop-exercise-note">Přibližné srovnání; podrobnosti v odkazovaném článku.</desc>
-<circle class="ma-hit" cx="185.73" cy="118.81" r="13"></circle>
-<circle class="ma-dot" cx="185.73" cy="118.81" r="7.5"></circle>
-<circle class="ma-focus" cx="185.73" cy="118.81" r="11.5"></circle>
+<circle class="ma-hit" cx="185.73" cy="84.46" r="13"></circle>
+<circle class="ma-dot" cx="185.73" cy="84.46" r="7.5"></circle>
+<circle class="ma-focus" cx="185.73" cy="84.46" r="11.5"></circle>
+</a>
+<a aria-describedby="ma-cs-desktop-esg-note" aria-label="genderová rozmanitost a ESG: publikovaný odhad 0,269, korigovaný odhad 0,125 (−54 %)" class="ma-point ma-shrank" data-pct="-54" data-slug="esg" href="https://meta-analysis.cz/esg/" role="link" tabindex="0">
+<title>genderová rozmanitost a ESG: publikovaný odhad 0,269, korigovaný odhad 0,125 (−54 %)</title>
+<desc id="ma-cs-desktop-esg-note">Přibližné srovnání; podrobnosti v odkazovaném článku.</desc>
+<circle class="ma-hit" cx="185.73" cy="124.55" r="13"></circle>
+<circle class="ma-dot" cx="185.73" cy="124.55" r="7.5"></circle>
+<circle class="ma-focus" cx="185.73" cy="124.55" r="11.5"></circle>
 </a>
 <a aria-describedby="ma-cs-desktop-climate-note" aria-label="klimatická citlivost: publikovaný odhad 3,27, korigovaný odhad 1,6 (−51 %)" class="ma-point ma-shrank" data-pct="-51" data-slug="climate" href="https://meta-analysis.cz/climate/" role="link" tabindex="0">
 <title>klimatická citlivost: publikovaný odhad 3,27, korigovaný odhad 1,6 (−51 %)</title>
@@ -512,31 +542,24 @@ footer { flex-wrap:wrap; row-gap:16px; }
 <circle class="ma-dot" cx="195.23" cy="173" r="7.5"></circle>
 <circle class="ma-focus" cx="195.23" cy="173" r="11.5"></circle>
 </a>
-<a aria-label="Frischova elasticita nabídky práce: publikovaný odhad 0,5, korigovaný odhad 0,25 (−50 %)" class="ma-point ma-shrank" data-pct="-50" data-slug="frisch" href="https://meta-analysis.cz/frisch/" role="link" tabindex="0">
-<title>Frischova elasticita nabídky práce: publikovaný odhad 0,5, korigovaný odhad 0,25 (−50 %)</title>
-<circle class="ma-hit" cx="198.4" cy="95.54" r="13"></circle>
-<circle class="ma-dot" cx="198.4" cy="95.54" r="7.5"></circle>
-<circle class="ma-focus" cx="198.4" cy="95.54" r="11.5"></circle>
-</a>
 <a aria-describedby="ma-cs-desktop-activism-note" aria-label="akcionářský aktivismus: publikovaný odhad 1,49, korigovaný odhad 0,75 (−50 %)" class="ma-point ma-shrank" data-pct="-50" data-slug="activism" href="https://meta-analysis.cz/activism/" role="link" tabindex="0">
 <title>akcionářský aktivismus: publikovaný odhad 1,49, korigovaný odhad 0,75 (−50 %)</title>
 <desc id="ma-cs-desktop-activism-note">Přibližné srovnání; podrobnosti v odkazovaném článku.</desc>
-<circle class="ma-hit" cx="198.4" cy="234.32" r="13"></circle>
-<circle class="ma-dot" cx="198.4" cy="234.32" r="7.5"></circle>
-<circle class="ma-focus" cx="198.4" cy="234.32" r="11.5"></circle>
+<circle class="ma-hit" cx="198.4" cy="199.31" r="13"></circle>
+<circle class="ma-dot" cx="198.4" cy="199.31" r="7.5"></circle>
+<circle class="ma-focus" cx="198.4" cy="199.31" r="11.5"></circle>
+</a>
+<a aria-label="příjmová elasticita poptávky po vodě: publikovaný odhad 0,26, korigovaný odhad 0,15 (−42 %)" class="ma-point ma-shrank" data-pct="-42" data-slug="water" href="https://meta-analysis.cz/water/" role="link" tabindex="0">
+<title>příjmová elasticita poptávky po vodě: publikovaný odhad 0,26, korigovaný odhad 0,15 (−42 %)</title>
+<circle class="ma-hit" cx="223.74" cy="146.5" r="13"></circle>
+<circle class="ma-dot" cx="223.74" cy="146.5" r="7.5"></circle>
+<circle class="ma-focus" cx="223.74" cy="146.5" r="11.5"></circle>
 </a>
 <a aria-label="vliv hranic na obchod: publikovaný odhad 3,03, korigovaný odhad 1,76 (−42 %)" class="ma-point ma-shrank" data-pct="-42" data-slug="border" href="https://meta-analysis.cz/border/" role="link" tabindex="0">
 <title>vliv hranic na obchod: publikovaný odhad 3,03, korigovaný odhad 1,76 (−42 %)</title>
 <circle class="ma-hit" cx="223.74" cy="173" r="13"></circle>
 <circle class="ma-dot" cx="223.74" cy="173" r="7.5"></circle>
 <circle class="ma-focus" cx="223.74" cy="173" r="11.5"></circle>
-</a>
-<a aria-describedby="ma-cs-desktop-water-note" aria-label="příjmová elasticita poptávky po vodě: publikovaný odhad 0,256, korigovaný odhad 0,15 (−42 %)" class="ma-point ma-shrank" data-pct="-42" data-slug="water" href="https://meta-analysis.cz/water/" role="link" tabindex="0">
-<title>příjmová elasticita poptávky po vodě: publikovaný odhad 0,256, korigovaný odhad 0,15 (−42 %)</title>
-<desc id="ma-cs-desktop-water-note">Přibližné srovnání; podrobnosti v odkazovaném článku.</desc>
-<circle class="ma-hit" cx="223.74" cy="146.5" r="13"></circle>
-<circle class="ma-dot" cx="223.74" cy="146.5" r="7.5"></circle>
-<circle class="ma-focus" cx="223.74" cy="146.5" r="11.5"></circle>
 </a>
 <a aria-describedby="ma-cs-desktop-electricity-note" aria-label="cenová elasticita poptávky po elektřině: publikovaný odhad −0,267, korigovaný odhad −0,16 (−40 %)" class="ma-point ma-shrank" data-pct="-40" data-slug="electricity" href="https://meta-analysis.cz/electricity/" role="link" tabindex="0">
 <title>cenová elasticita poptávky po elektřině: publikovaný odhad −0,267, korigovaný odhad −0,16 (−40 %)</title>
@@ -548,9 +571,22 @@ footer { flex-wrap:wrap; row-gap:16px; }
 <a aria-describedby="ma-cs-desktop-incentives-note" aria-label="finanční pobídky: publikovaný odhad 0,051, korigovaný odhad 0,031 (−39 %)" class="ma-point ma-shrank" data-pct="-39" data-slug="incentives" href="https://meta-analysis.cz/incentives/" role="link" tabindex="0">
 <title>finanční pobídky: publikovaný odhad 0,051, korigovaný odhad 0,031 (−39 %)</title>
 <desc id="ma-cs-desktop-incentives-note">Přibližné srovnání; podrobnosti v odkazovaném článku.</desc>
+<circle class="ma-hit" cx="233.25" cy="225.04" r="13"></circle>
+<circle class="ma-dot" cx="233.25" cy="225.04" r="7.5"></circle>
+<circle class="ma-focus" cx="233.25" cy="225.04" r="11.5"></circle>
+</a>
+<a aria-label="záhada forwardové prémie: publikovaný odhad −0,507, korigovaný odhad 0,309 (−39 %). Korekce obrátila znaménko." class="ma-point ma-shrank" data-pct="-39" data-slug="forward" href="https://meta-analysis.cz/forward/" role="link" tabindex="0">
+<title>záhada forwardové prémie: publikovaný odhad −0,507, korigovaný odhad 0,309 (−39 %). Korekce obrátila znaménko.</title>
 <circle class="ma-hit" cx="233.25" cy="121.76" r="13"></circle>
-<circle class="ma-dot" cx="233.25" cy="121.76" r="7.5"></circle>
+<g class="ma-flip"><circle class="ma-flip-ring" cx="233.25" cy="121.76" r="6.75" stroke-width="1.5"></circle><path class="ma-flip-fill" d="M 233.25 114.26 A 7.5 7.5 0 0 0 233.25 129.26 Z"></path></g>
 <circle class="ma-focus" cx="233.25" cy="121.76" r="11.5"></circle>
+</a>
+<a aria-describedby="ma-cs-desktop-eis-note" aria-label="mezičasová substituce: publikovaný odhad 0,5, korigovaný odhad 0,33 (−34 %)" class="ma-point ma-shrank" data-pct="-34" data-slug="eis" href="https://meta-analysis.cz/eis/" role="link" tabindex="0">
+<title>mezičasová substituce: publikovaný odhad 0,5, korigovaný odhad 0,33 (−34 %)</title>
+<desc id="ma-cs-desktop-eis-note">Přibližné srovnání; podrobnosti v odkazovaném článku.</desc>
+<circle class="ma-hit" cx="249.09" cy="165.26" r="13"></circle>
+<circle class="ma-dot" cx="249.09" cy="165.26" r="7.5"></circle>
+<circle class="ma-focus" cx="249.09" cy="165.26" r="11.5"></circle>
 </a>
 <a aria-describedby="ma-cs-desktop-inflation-note" aria-label="optimální inflace: publikovaný odhad 0,74, korigovaný odhad 0,61 (−18 %)" class="ma-point ma-shrank" data-pct="-18" data-slug="inflation" href="https://meta-analysis.cz/inflation/" role="link" tabindex="0">
 <title>optimální inflace: publikovaný odhad 0,74, korigovaný odhad 0,61 (−18 %)</title>
@@ -579,8 +615,8 @@ footer { flex-wrap:wrap; row-gap:16px; }
 <circle class="ma-dot" cx="334.62" cy="173" r="7.5"></circle>
 <circle class="ma-focus" cx="334.62" cy="173" r="11.5"></circle>
 </a>
-<a aria-label="ztráty ve vzdělávání během covidu: publikovaný odhad −0,127, korigovaný odhad −0,12 (−5 %)" class="ma-point ma-shrank" data-pct="-5" data-slug="learning" href="https://meta-analysis.cz/learning/" role="link" tabindex="0">
-<title>ztráty ve vzdělávání během covidu: publikovaný odhad −0,127, korigovaný odhad −0,12 (−5 %)</title>
+<a aria-label="ztráty ve vzdělávání během covidu: publikovaný odhad −0,126, korigovaný odhad −0,12 (−5 %)" class="ma-point ma-shrank" data-pct="-5" data-slug="learning" href="https://meta-analysis.cz/learning/" role="link" tabindex="0">
+<title>ztráty ve vzdělávání během covidu: publikovaný odhad −0,126, korigovaný odhad −0,12 (−5 %)</title>
 <circle class="ma-hit" cx="340.96" cy="147.27" r="13"></circle>
 <circle class="ma-dot" cx="340.96" cy="147.27" r="7.5"></circle>
 <circle class="ma-focus" cx="340.96" cy="147.27" r="11.5"></circle>
@@ -603,12 +639,6 @@ footer { flex-wrap:wrap; row-gap:16px; }
 <circle class="ma-hit" cx="356.8" cy="221.01" r="13"></circle>
 <circle class="ma-dot" cx="356.8" cy="221.01" r="7.5"></circle>
 <circle class="ma-focus" cx="356.8" cy="221.01" r="11.5"></circle>
-</a>
-<a aria-label="záhada forwardové prémie: publikovaný odhad −0,602, korigovaný odhad 0,611 (+1 %). Korekce obrátila znaménko." class="ma-point ma-grew" data-pct="1" data-slug="forward" href="https://meta-analysis.cz/forward/" role="link" tabindex="0">
-<title>záhada forwardové prémie: publikovaný odhad −0,602, korigovaný odhad 0,611 (+1 %). Korekce obrátila znaménko.</title>
-<circle class="ma-hit" cx="359.97" cy="99.71" r="13"></circle>
-<circle class="ma-dot" cx="359.97" cy="99.71" r="7.5"></circle>
-<circle class="ma-focus" cx="359.97" cy="99.71" r="11.5"></circle>
 </a>
 <a aria-describedby="ma-cs-desktop-spillovers-note" aria-label="vertikální přelévání přímých zahraničních investic: publikovaný odhad 0,88, korigovaný odhad 0,94 (+7 %)" class="ma-point ma-grew" data-pct="7" data-slug="spillovers" href="https://meta-analysis.cz/spillovers/" role="link" tabindex="0">
 <title>vertikální přelévání přímých zahraničních investic: publikovaný odhad 0,88, korigovaný odhad 0,94 (+7 %)</title>
@@ -633,7 +663,7 @@ footer { flex-wrap:wrap; row-gap:16px; }
 <a aria-label="konkurence mezi bankami: publikovaný odhad −0,012, korigovaný odhad 0,022 (+83 %). Korekce obrátila znaménko." class="ma-point ma-grew" data-pct="83" data-slug="competition" href="https://meta-analysis.cz/competition/" role="link" tabindex="0">
 <title>konkurence mezi bankami: publikovaný odhad −0,012, korigovaný odhad 0,022 (+83 %). Korekce obrátila znaménko.</title>
 <circle class="ma-hit" cx="619.74" cy="173" r="13"></circle>
-<circle class="ma-dot" cx="619.74" cy="173" r="7.5"></circle>
+<g class="ma-flip"><circle class="ma-flip-ring" cx="619.74" cy="173" r="6.75" stroke-width="1.5"></circle><path class="ma-flip-fill" d="M 619.74 165.5 A 7.5 7.5 0 0 0 619.74 180.5 Z"></path></g>
 <circle class="ma-focus" cx="619.74" cy="173" r="11.5"></circle>
 </a>
 <a aria-label="substituce kvalifikované a nekvalifikované práce: publikovaný odhad 1,8, korigovaný odhad 4 (+122 %)" class="ma-point ma-grew" data-pct="122" data-slug="skill" href="https://meta-analysis.cz/skill/" role="link" tabindex="0">
@@ -676,354 +706,381 @@ footer { flex-wrap:wrap; row-gap:16px; }
 <circle class="ma-hit" cx="868" cy="215" r="13"></circle>
 <path class="ma-chevron" d="M 882 211 l 4 4 -4 4"></path>
 <text class="ma-off-value" text-anchor="start" x="895" y="220">+826 %</text>
-<circle class="ma-dot" cx="868" cy="215" r="7.5"></circle>
+<g class="ma-flip"><circle class="ma-flip-ring" cx="868" cy="215" r="6.75" stroke-width="1.5"></circle><path class="ma-flip-fill" d="M 868 207.5 A 7.5 7.5 0 0 0 868 222.5 Z"></path></g>
 <circle class="ma-focus" cx="868" cy="215" r="11.5"></circle>
 </a>
-</svg><svg aria-describedby="ma-cs-phone-desc" aria-labelledby="ma-cs-phone-title" class="ma-phone" height="808" lang="cs" role="group" viewbox="0 0 340 808" width="340" xmlns="http://www.w3.org/2000/svg">
+</svg><svg aria-describedby="ma-cs-phone-desc" aria-labelledby="ma-cs-phone-title" class="ma-phone" height="940" lang="cs" role="group" viewbox="0 0 340 940" width="340" xmlns="http://www.w3.org/2000/svg">
 <title id="ma-cs-phone-title">Jak naše meta-analýzy opravily publikované výsledky</title>
-<desc id="ma-cs-phone-desc">44 meta-analýz. Změna absolutní hodnoty odhadu: 100 × (|korigovaný odhad| / |publikovaný odhad| − 1). 31 odhadů se přiblížilo nule, 11 se od ní vzdálilo a dva jsou zobrazeny beze změny. Medián −42 %. Tři body leží mimo zobrazený rozsah osy: cenová záhada +394 %, strukturální reformy +631 %, vliv přímých zahraničních investic na produktivitu v Česku +826 %. Determinanty přelévání přímých zahraničních investic a tvorba spotřebních návyků jsou podle metodiky zdrojové studie umístěny na nule. Každý bod odkazuje na článek. Změna roste shora dolů; vodorovné rozložení nemá význam. Stav k 4. prosince 2026.</desc>
+<desc id="ma-cs-phone-desc">48 meta-analýz. Změna absolutní hodnoty odhadu: 100 × (|korigovaný odhad| / |publikovaný odhad| − 1). 36 odhadů se přiblížilo nule, 10 se od ní vzdálilo a 2 jsou zobrazeny beze změny. Medián −46 %. Mimo zobrazený rozsah osy leží 3 body: cenová záhada +394 %, strukturální reformy +631 %, vliv přímých zahraničních investic na produktivitu v Česku +826 %. Determinanty přelévání přímých zahraničních investic a tvorba spotřebních návyků jsou podle metodiky zdrojové studie umístěny na nule. U 5 výsledků korekce obrátila znaménko; jsou zakresleny napůl vyplněnými body. Každý bod odkazuje na článek. Změna roste shora dolů; vodorovné rozložení nemá význam. Stav k 16. prosince 2026.</desc>
 <g class="ma-legend">
 <g class="ma-shrank"><circle cx="8" cy="20" r="3.5"></circle><text class="ma-legend-word" text-anchor="start" x="18" y="25">zmenšil se</text></g>
 <g class="ma-grew"><circle cx="121" cy="20" r="3.5"></circle><text class="ma-legend-word" text-anchor="start" x="131" y="25">zvětšil se</text></g>
 <g class="ma-unchanged"><circle cx="224" cy="20" r="3.5"></circle><text class="ma-legend-word" text-anchor="start" x="234" y="25">beze změny</text></g>
+<g class="ma-unchanged ma-legend-flip"><g class="ma-flip"><circle class="ma-flip-ring" cx="8" cy="47" r="3.6" stroke-width="0.8"></circle><path class="ma-flip-fill" d="M 8 43 A 4 4 0 0 0 8 51 Z"></path></g><text class="ma-legend-word" text-anchor="start" x="18" y="52">obrátil znaménko</text></g>
+<g><line class="ma-median" x1="176" x2="194" y1="47" y2="47"></line><text class="ma-median-label" text-anchor="start" x="200" y="52">medián −46 %</text></g>
 </g>
+<g transform="translate(0 30)">
 <text class="ma-axis-title" text-anchor="start" x="8" y="50">Změna oproti průměrnému</text>
 <text class="ma-axis-title" text-anchor="start" x="8" y="73">publikovanému odhadu (%)</text>
-<line class="ma-axis" x1="76" x2="76" y1="108" y2="678"></line>
-<line class="ma-guide" x1="88" x2="326" y1="336" y2="336"></line>
-<line class="ma-median" x1="88" x2="254" y1="240.24" y2="240.24"></line>
-<text class="ma-reference-label" text-anchor="end" x="326" y="369">beze změny</text>
-<text class="ma-median-label" text-anchor="start" x="90" y="277.24">medián −42 %</text>
+<line class="ma-axis" x1="76" x2="76" y1="108" y2="780"></line>
+<line class="ma-guide" x1="88" x2="326" y1="376.8" y2="376.8"></line>
+<line class="ma-median" x1="88" x2="326" y1="253.15" y2="253.15"></line>
+<text class="ma-reference-label" text-anchor="end" x="326" y="409.8">beze změny</text>
 <line class="ma-axis" x1="70" x2="76" y1="108" y2="108"></line>
 <text class="ma-tick" text-anchor="end" x="64" y="113">−100 %</text>
-<line class="ma-axis" x1="70" x2="76" y1="222" y2="222"></line>
-<text class="ma-tick" text-anchor="end" x="64" y="227">−50 %</text>
-<line class="ma-axis" x1="70" x2="76" y1="336" y2="336"></line>
-<text class="ma-tick" text-anchor="end" x="64" y="341">0 %</text>
-<line class="ma-axis" x1="70" x2="76" y1="450" y2="450"></line>
-<text class="ma-tick" text-anchor="end" x="64" y="455">+50 %</text>
-<line class="ma-axis" x1="70" x2="76" y1="564" y2="564"></line>
-<text class="ma-tick" text-anchor="end" x="64" y="569">+100 %</text>
-<line class="ma-axis" x1="70" x2="76" y1="678" y2="678"></line>
-<text class="ma-tick" text-anchor="end" x="64" y="683">+150 %</text>
-<g class="ma-shrank ma-annotation" data-for="eis">
-<line class="ma-leader" x1="182.15" x2="203" y1="108.27" y2="86"></line>
-<text class="ma-label" text-anchor="start" x="212" y="100">mezičasová</text>
-<text class="ma-label" text-anchor="start" x="212" y="124">substituce</text>
-<text class="ma-value" text-anchor="start" x="212" y="148">−97 %</text>
-</g>
+<line class="ma-axis" x1="70" x2="76" y1="242.4" y2="242.4"></line>
+<text class="ma-tick" text-anchor="end" x="64" y="247.4">−50 %</text>
+<line class="ma-axis" x1="70" x2="76" y1="376.8" y2="376.8"></line>
+<text class="ma-tick" text-anchor="end" x="64" y="381.8">0 %</text>
+<line class="ma-axis" x1="70" x2="76" y1="511.2" y2="511.2"></line>
+<text class="ma-tick" text-anchor="end" x="64" y="516.2">+50 %</text>
+<line class="ma-axis" x1="70" x2="76" y1="645.6" y2="645.6"></line>
+<text class="ma-tick" text-anchor="end" x="64" y="650.6">+100 %</text>
+<line class="ma-axis" x1="70" x2="76" y1="780" y2="780"></line>
+<text class="ma-tick" text-anchor="end" x="64" y="785">+150 %</text>
 <g class="ma-shrank ma-annotation" data-for="beauty">
-<line class="ma-leader" x1="244.55" x2="264" y1="193.89" y2="243"></line>
-<text class="ma-label" text-anchor="start" x="255" y="262">prémie</text>
-<text class="ma-label" text-anchor="start" x="255" y="286">za krásu</text>
-<text class="ma-value" text-anchor="start" x="255" y="310">−66 %</text>
+<line class="ma-leader" x1="254.36" x2="256.03" y1="190.49" y2="179.39"></line>
+<text class="ma-label" text-anchor="start" x="255" y="122.39">prémie</text>
+<text class="ma-label" text-anchor="start" x="255" y="146.39">za krásu</text>
+<text class="ma-value" text-anchor="start" x="255" y="170.39">−66 %</text>
+</g>
+<g class="ma-shrank ma-annotation" data-for="eis">
+<line class="ma-leader" x1="178.16" x2="211" y1="287.51" y2="295.41"></line>
+<text class="ma-label" text-anchor="start" x="217" y="301.41">mezičasová</text>
+<text class="ma-label" text-anchor="start" x="217" y="325.41">substituce</text>
+<text class="ma-value" text-anchor="start" x="217" y="349.41">−34 %</text>
 </g>
 <g class="ma-grew ma-annotation" data-for="finance_growth">
-<line class="ma-leader" x1="185" x2="221" y1="411.39" y2="412"></line>
-<text class="ma-label" text-anchor="start" x="232" y="406">finance</text>
-<text class="ma-label" text-anchor="start" x="232" y="430">a růst</text>
-<text class="ma-value" text-anchor="start" x="232" y="454">+33 %</text>
+<line class="ma-leader" x1="185" x2="221" y1="465.7" y2="466.5"></line>
+<text class="ma-label" text-anchor="start" x="232" y="460.5">finance</text>
+<text class="ma-label" text-anchor="start" x="232" y="484.5">a růst</text>
+<text class="ma-value" text-anchor="start" x="232" y="508.5">+33 %</text>
 </g>
 <g class="ma-grew ma-annotation" data-for="skill">
-<line class="ma-leader" x1="184.92" x2="207" y1="612.96" y2="610"></line>
-<text class="ma-label" text-anchor="start" x="216" y="593">substituce</text>
-<text class="ma-label" text-anchor="start" x="216" y="617">podle</text>
-<text class="ma-label" text-anchor="start" x="216" y="641">kvalifikace</text>
-<text class="ma-value" text-anchor="start" x="216" y="665">+122 %</text>
+<line class="ma-leader" x1="184.93" x2="207" y1="703.58" y2="700.74"></line>
+<text class="ma-label" text-anchor="start" x="216" y="683.74">substituce</text>
+<text class="ma-label" text-anchor="start" x="216" y="707.74">podle</text>
+<text class="ma-label" text-anchor="start" x="216" y="731.74">kvalifikace</text>
+<text class="ma-value" text-anchor="start" x="216" y="755.74">+122 %</text>
 </g>
-<a aria-label="mezičasová substituce: publikovaný odhad 0,5, korigovaný odhad 0,0145 (−97 %). Korigovaný průměr celé literatury; odhad 0,3–0,4 na stránce článku platí pro držitele aktiv." class="ma-point ma-shrank" data-pct="-97" data-slug="eis" href="https://meta-analysis.cz/eis/" role="link" tabindex="0">
-<title>mezičasová substituce: publikovaný odhad 0,5, korigovaný odhad 0,0145 (−97 %). Korigovaný průměr celé literatury; odhad 0,3–0,4 na stránce článku platí pro držitele aktiv.</title>
-<circle class="ma-hit" cx="176" cy="114.84" r="13"></circle>
-<circle class="ma-dot" cx="176" cy="114.84" r="7.5"></circle>
-<circle class="ma-focus" cx="176" cy="114.84" r="11.5"></circle>
+<a aria-label="sociální srovnávání jako technika změny chování: publikovaný odhad 0,17, korigovaný odhad 0 (−100 %)" class="ma-point ma-shrank" data-pct="-100" data-slug="social_comparison" href="https://meta-analysis.cz/social_comparison/" role="link" tabindex="0">
+<title>sociální srovnávání jako technika změny chování: publikovaný odhad 0,17, korigovaný odhad 0 (−100 %)</title>
+<circle class="ma-hit" cx="176" cy="108" r="13"></circle>
+<circle class="ma-dot" cx="176" cy="108" r="7.5"></circle>
+<circle class="ma-focus" cx="176" cy="108" r="11.5"></circle>
 </a>
 <a aria-label="letní čas: publikovaný odhad −0,34, korigovaný odhad −0,01 (−97 %)" class="ma-point ma-shrank" data-pct="-97" data-slug="dst" href="https://meta-analysis.cz/dst/" role="link" tabindex="0">
 <title>letní čas: publikovaný odhad −0,34, korigovaný odhad −0,01 (−97 %)</title>
-<circle class="ma-hit" cx="149.5" cy="114.84" r="13"></circle>
-<circle class="ma-dot" cx="149.5" cy="114.84" r="7.5"></circle>
-<circle class="ma-focus" cx="149.5" cy="114.84" r="11.5"></circle>
+<circle class="ma-hit" cx="150.76" cy="116.06" r="13"></circle>
+<circle class="ma-dot" cx="150.76" cy="116.06" r="7.5"></circle>
+<circle class="ma-focus" cx="150.76" cy="116.06" r="11.5"></circle>
 </a>
 <a aria-describedby="ma-cs-phone-risk-note" aria-label="averze k riziku: publikovaný odhad 7,5, korigovaný odhad 1 (−87 %)" class="ma-point ma-shrank" data-pct="-87" data-slug="risk" href="https://meta-analysis.cz/risk/" role="link" tabindex="0">
 <title>averze k riziku: publikovaný odhad 7,5, korigovaný odhad 1 (−87 %)</title>
 <desc id="ma-cs-phone-risk-note">Přibližné srovnání; podrobnosti v odkazovaném článku.</desc>
-<circle class="ma-hit" cx="189.51" cy="137.64" r="13"></circle>
-<circle class="ma-dot" cx="189.51" cy="137.64" r="7.5"></circle>
-<circle class="ma-focus" cx="189.51" cy="137.64" r="11.5"></circle>
+<circle class="ma-hit" cx="176" cy="142.94" r="13"></circle>
+<circle class="ma-dot" cx="176" cy="142.94" r="7.5"></circle>
+<circle class="ma-focus" cx="176" cy="142.94" r="11.5"></circle>
 </a>
-<a aria-describedby="ma-cs-phone-education-note" aria-label="školné a účast na vysokoškolském studiu: publikovaný odhad −0,19, korigovaný odhad −0,037 (−81 %)" class="ma-point ma-shrank" data-pct="-81" data-slug="education" href="https://meta-analysis.cz/education/" role="link" tabindex="0">
-<title>školné a účast na vysokoškolském studiu: publikovaný odhad −0,19, korigovaný odhad −0,037 (−81 %)</title>
+<a aria-describedby="ma-cs-phone-scc-note" aria-label="společenské náklady uhlíku: publikovaný odhad 411, korigovaný odhad 67 (−84 %)" class="ma-point ma-shrank" data-pct="-84" data-slug="scc" href="https://meta-analysis.cz/scc/" role="link" tabindex="0">
+<title>společenské náklady uhlíku: publikovaný odhad 411, korigovaný odhad 67 (−84 %)</title>
+<desc id="ma-cs-phone-scc-note">Přibližné srovnání; podrobnosti v odkazovaném článku.</desc>
+<circle class="ma-hit" cx="150.76" cy="151.01" r="13"></circle>
+<circle class="ma-dot" cx="150.76" cy="151.01" r="7.5"></circle>
+<circle class="ma-focus" cx="150.76" cy="151.01" r="11.5"></circle>
+</a>
+<a aria-describedby="ma-cs-phone-education-note" aria-label="školné a účast na vysokoškolském studiu: publikovaný odhad −0,171, korigovaný odhad −0,037 (−78 %)" class="ma-point ma-shrank" data-pct="-78" data-slug="education" href="https://meta-analysis.cz/education/" role="link" tabindex="0">
+<title>školné a účast na vysokoškolském studiu: publikovaný odhad −0,171, korigovaný odhad −0,037 (−78 %)</title>
 <desc id="ma-cs-phone-education-note">Přibližné srovnání; podrobnosti v odkazovaném článku.</desc>
-<circle class="ma-hit" cx="166.81" cy="151.32" r="13"></circle>
-<circle class="ma-dot" cx="166.81" cy="151.32" r="7.5"></circle>
-<circle class="ma-focus" cx="166.81" cy="151.32" r="11.5"></circle>
+<circle class="ma-hit" cx="213.32" cy="167.14" r="13"></circle>
+<circle class="ma-dot" cx="213.32" cy="167.14" r="7.5"></circle>
+<circle class="ma-focus" cx="213.32" cy="167.14" r="11.5"></circle>
+</a>
+<a aria-label="alfa hedgeových fondů v posledních letech: publikovaný odhad 0,362, korigovaný odhad −0,079 (−78 %). Korekce obrátila znaménko." class="ma-point ma-shrank" data-pct="-78" data-slug="alphas" href="https://meta-analysis.cz/alphas/" role="link" tabindex="0">
+<title>alfa hedgeových fondů v posledních letech: publikovaný odhad 0,362, korigovaný odhad −0,079 (−78 %). Korekce obrátila znaménko.</title>
+<circle class="ma-hit" cx="186.82" cy="167.14" r="13"></circle>
+<g class="ma-flip"><circle class="ma-flip-ring" cx="186.82" cy="167.14" r="6.75" stroke-width="1.5"></circle><path class="ma-flip-fill" d="M 179.32 167.14 A 7.5 7.5 0 0 1 194.32 167.14 Z"></path></g>
+<circle class="ma-focus" cx="186.82" cy="167.14" r="11.5"></circle>
 </a>
 <a aria-describedby="ma-cs-phone-euro-note" aria-label="euro a mezinárodní obchod: publikovaný odhad 0,038, korigovaný odhad 0,00899 (−76 %)" class="ma-point ma-shrank" data-pct="-76" data-slug="euro" href="https://meta-analysis.cz/euro/" role="link" tabindex="0">
 <title>euro a mezinárodní obchod: publikovaný odhad 0,038, korigovaný odhad 0,00899 (−76 %)</title>
 <desc id="ma-cs-phone-euro-note">Přibližné srovnání; podrobnosti v odkazovaném článku.</desc>
-<circle class="ma-hit" cx="198.07" cy="162.72" r="13"></circle>
-<circle class="ma-dot" cx="198.07" cy="162.72" r="7.5"></circle>
-<circle class="ma-focus" cx="198.07" cy="162.72" r="11.5"></circle>
+<circle class="ma-hit" cx="135.27" cy="172.51" r="13"></circle>
+<circle class="ma-dot" cx="135.27" cy="172.51" r="7.5"></circle>
+<circle class="ma-focus" cx="135.27" cy="172.51" r="11.5"></circle>
+</a>
+<a aria-label="kapitál centrální banky a inflace: publikovaný odhad −0,14, korigovaný odhad −0,039 (−72 %)" class="ma-point ma-shrank" data-pct="-72" data-slug="cbequity" href="https://meta-analysis.cz/cbequity/" role="link" tabindex="0">
+<title>kapitál centrální banky a inflace: publikovaný odhad −0,14, korigovaný odhad −0,039 (−72 %)</title>
+<circle class="ma-hit" cx="165.79" cy="183.26" r="13"></circle>
+<circle class="ma-dot" cx="165.79" cy="183.26" r="7.5"></circle>
+<circle class="ma-focus" cx="165.79" cy="183.26" r="11.5"></circle>
 </a>
 <a aria-label="nadměrná citlivost spotřeby na příjem: publikovaný odhad 0,37, korigovaný odhad 0,11 (−70 %)" class="ma-point ma-shrank" data-pct="-70" data-slug="excess_sensitivity" href="https://meta-analysis.cz/excess_sensitivity/" role="link" tabindex="0">
 <title>nadměrná citlivost spotřeby na příjem: publikovaný odhad 0,37, korigovaný odhad 0,11 (−70 %)</title>
-<circle class="ma-hit" cx="175.37" cy="176.4" r="13"></circle>
-<circle class="ma-dot" cx="175.37" cy="176.4" r="7.5"></circle>
-<circle class="ma-focus" cx="175.37" cy="176.4" r="11.5"></circle>
-</a>
-<a aria-describedby="ma-cs-phone-scc-note" aria-label="společenské náklady uhlíku: publikovaný odhad 411, korigovaný odhad 134 (−67 %)" class="ma-point ma-shrank" data-pct="-67" data-slug="scc" href="https://meta-analysis.cz/scc/" role="link" tabindex="0">
-<title>společenské náklady uhlíku: publikovaný odhad 411, korigovaný odhad 134 (−67 %)</title>
-<desc id="ma-cs-phone-scc-note">Přibližné srovnání; podrobnosti v odkazovaném článku.</desc>
-<circle class="ma-hit" cx="214.84" cy="183.24" r="13"></circle>
-<circle class="ma-dot" cx="214.84" cy="183.24" r="7.5"></circle>
-<circle class="ma-focus" cx="214.84" cy="183.24" r="11.5"></circle>
-</a>
-<a aria-label="substituce kapitálu a práce: publikovaný odhad 0,9, korigovaný odhad 0,3 (−67 %)" class="ma-point ma-shrank" data-pct="-67" data-slug="sigma" href="https://meta-analysis.cz/sigma/" role="link" tabindex="0">
-<title>substituce kapitálu a práce: publikovaný odhad 0,9, korigovaný odhad 0,3 (−67 %)</title>
-<circle class="ma-hit" cx="123.27" cy="183.24" r="13"></circle>
-<circle class="ma-dot" cx="123.27" cy="183.24" r="7.5"></circle>
-<circle class="ma-focus" cx="123.27" cy="183.24" r="11.5"></circle>
+<circle class="ma-hit" cx="228.81" cy="188.64" r="13"></circle>
+<circle class="ma-dot" cx="228.81" cy="188.64" r="7.5"></circle>
+<circle class="ma-focus" cx="228.81" cy="188.64" r="11.5"></circle>
 </a>
 <a aria-label="prokletí přírodních zdrojů: publikovaný odhad −0,078, korigovaný odhad 0,026 (−67 %). Korekce obrátila znaménko." class="ma-point ma-shrank" data-pct="-67" data-slug="resource_curse" href="https://meta-analysis.cz/resource_curse/" role="link" tabindex="0">
 <title>prokletí přírodních zdrojů: publikovaný odhad −0,078, korigovaný odhad 0,026 (−67 %). Korekce obrátila znaménko.</title>
-<circle class="ma-hit" cx="149.77" cy="183.24" r="13"></circle>
-<circle class="ma-dot" cx="149.77" cy="183.24" r="7.5"></circle>
-<circle class="ma-focus" cx="149.77" cy="183.24" r="11.5"></circle>
+<circle class="ma-hit" cx="188.63" cy="196.7" r="13"></circle>
+<g class="ma-flip"><circle class="ma-flip-ring" cx="188.63" cy="196.7" r="6.75" stroke-width="1.5"></circle><path class="ma-flip-fill" d="M 181.13 196.7 A 7.5 7.5 0 0 1 196.13 196.7 Z"></path></g>
+<circle class="ma-focus" cx="188.63" cy="196.7" r="11.5"></circle>
 </a>
 <a aria-label="výnosová prémie malých firem: publikovaný odhad 5,08, korigovaný odhad 1,72 (−66 %)" class="ma-point ma-shrank" data-pct="-66" data-slug="size" href="https://meta-analysis.cz/size/" role="link" tabindex="0">
 <title>výnosová prémie malých firem: publikovaný odhad 5,08, korigovaný odhad 1,72 (−66 %)</title>
-<circle class="ma-hit" cx="96.86" cy="185.52" r="13"></circle>
-<circle class="ma-dot" cx="96.86" cy="185.52" r="7.5"></circle>
-<circle class="ma-focus" cx="96.86" cy="185.52" r="11.5"></circle>
+<circle class="ma-hit" cx="144.76" cy="199.39" r="13"></circle>
+<circle class="ma-dot" cx="144.76" cy="199.39" r="7.5"></circle>
+<circle class="ma-focus" cx="144.76" cy="199.39" r="11.5"></circle>
 </a>
 <a aria-label="mzdová prémie za krásu: publikovaný odhad 5, korigovaný odhad 1,7 (−66 %). Hlavní výsledek článku, který zohledňuje i měřené kognitivní schopnosti." class="ma-point ma-shrank" data-pct="-66" data-slug="beauty" href="https://meta-analysis.cz/beauty/" role="link" tabindex="0">
 <title>mzdová prémie za krásu: publikovaný odhad 5, korigovaný odhad 1,7 (−66 %). Hlavní výsledek článku, který zohledňuje i měřené kognitivní schopnosti.</title>
-<circle class="ma-hit" cx="241.24" cy="185.52" r="13"></circle>
-<circle class="ma-dot" cx="241.24" cy="185.52" r="7.5"></circle>
-<circle class="ma-focus" cx="241.24" cy="185.52" r="11.5"></circle>
+<circle class="ma-hit" cx="253.03" cy="199.39" r="13"></circle>
+<circle class="ma-dot" cx="253.03" cy="199.39" r="7.5"></circle>
+<circle class="ma-focus" cx="253.03" cy="199.39" r="11.5"></circle>
 </a>
 <a aria-describedby="ma-cs-phone-gasoline-note" aria-label="příjmová elasticita poptávky po benzinu: publikovaný odhad 0,28, korigovaný odhad 0,1 (−64 %)" class="ma-point ma-shrank" data-pct="-64" data-slug="gasoline" href="https://meta-analysis.cz/gasoline/" role="link" tabindex="0">
 <title>příjmová elasticita poptávky po benzinu: publikovaný odhad 0,28, korigovaný odhad 0,1 (−64 %)</title>
 <desc id="ma-cs-phone-gasoline-note">Přibližné srovnání; podrobnosti v odkazovaném článku.</desc>
-<circle class="ma-hit" cx="267.34" cy="190.08" r="13"></circle>
-<circle class="ma-dot" cx="267.34" cy="190.08" r="7.5"></circle>
-<circle class="ma-focus" cx="267.34" cy="190.08" r="11.5"></circle>
+<circle class="ma-hit" cx="118.81" cy="204.77" r="13"></circle>
+<circle class="ma-dot" cx="118.81" cy="204.77" r="7.5"></circle>
+<circle class="ma-focus" cx="118.81" cy="204.77" r="11.5"></circle>
+</a>
+<a aria-label="substituce kapitálu a práce: publikovaný odhad 0,8, korigovaný odhad 0,3 (−62 %)" class="ma-point ma-shrank" data-pct="-62" data-slug="sigma" href="https://meta-analysis.cz/sigma/" role="link" tabindex="0">
+<title>substituce kapitálu a práce: publikovaný odhad 0,8, korigovaný odhad 0,3 (−62 %)</title>
+<circle class="ma-hit" cx="92.86" cy="210.14" r="13"></circle>
+<circle class="ma-dot" cx="92.86" cy="210.14" r="7.5"></circle>
+<circle class="ma-focus" cx="92.86" cy="210.14" r="11.5"></circle>
 </a>
 <a aria-describedby="ma-cs-phone-remittances-note" aria-label="remitence a hospodářský růst: publikovaný odhad 0,103, korigovaný odhad 0,039 (−62 %)" class="ma-point ma-shrank" data-pct="-62" data-slug="remittances" href="https://meta-analysis.cz/remittances/" role="link" tabindex="0">
 <title>remitence a hospodářský růst: publikovaný odhad 0,103, korigovaný odhad 0,039 (−62 %)</title>
 <desc id="ma-cs-phone-remittances-note">Přibližné srovnání; podrobnosti v odkazovaném článku.</desc>
-<circle class="ma-hit" cx="293.45" cy="194.64" r="13"></circle>
-<circle class="ma-dot" cx="293.45" cy="194.64" r="7.5"></circle>
-<circle class="ma-focus" cx="293.45" cy="194.64" r="11.5"></circle>
+<circle class="ma-hit" cx="211.47" cy="210.14" r="13"></circle>
+<circle class="ma-dot" cx="211.47" cy="210.14" r="7.5"></circle>
+<circle class="ma-focus" cx="211.47" cy="210.14" r="11.5"></circle>
 </a>
 <a aria-describedby="ma-cs-phone-correlations-note" aria-label="zkreslení meta-analýz korelací: publikovaný odhad 0,128, korigovaný odhad 0,05 (−61 %)" class="ma-point ma-shrank" data-pct="-61" data-slug="correlations" href="https://meta-analysis.cz/correlations/" role="link" tabindex="0">
 <title>zkreslení meta-analýz korelací: publikovaný odhad 0,128, korigovaný odhad 0,05 (−61 %)</title>
 <desc id="ma-cs-phone-correlations-note">Přibližné srovnání; podrobnosti v odkazovaném článku.</desc>
-<circle class="ma-hit" cx="192.14" cy="196.92" r="13"></circle>
-<circle class="ma-dot" cx="192.14" cy="196.92" r="7.5"></circle>
-<circle class="ma-focus" cx="192.14" cy="196.92" r="11.5"></circle>
+<circle class="ma-hit" cx="167.6" cy="212.83" r="13"></circle>
+<circle class="ma-dot" cx="167.6" cy="212.83" r="7.5"></circle>
+<circle class="ma-focus" cx="167.6" cy="212.83" r="11.5"></circle>
+</a>
+<a aria-label="Frischova elasticita nabídky práce: publikovaný odhad 0,5, korigovaný odhad 0,2 (−60 %)" class="ma-point ma-shrank" data-pct="-60" data-slug="frisch" href="https://meta-analysis.cz/frisch/" role="link" tabindex="0">
+<title>Frischova elasticita nabídky práce: publikovaný odhad 0,5, korigovaný odhad 0,2 (−60 %)</title>
+<circle class="ma-hit" cx="274.06" cy="215.52" r="13"></circle>
+<circle class="ma-dot" cx="274.06" cy="215.52" r="7.5"></circle>
+<circle class="ma-focus" cx="274.06" cy="215.52" r="11.5"></circle>
 </a>
 <a aria-label="diskontní sazby: publikovaný odhad 0,8, korigovaný odhad 0,33 (−59 %)" class="ma-point ma-shrank" data-pct="-59" data-slug="discrate" href="https://meta-analysis.cz/discrate/" role="link" tabindex="0">
 <title>diskontní sazby: publikovaný odhad 0,8, korigovaný odhad 0,33 (−59 %)</title>
-<circle class="ma-hit" cx="319.05" cy="201.48" r="13"></circle>
-<circle class="ma-dot" cx="319.05" cy="201.48" r="7.5"></circle>
-<circle class="ma-focus" cx="319.05" cy="201.48" r="11.5"></circle>
+<circle class="ma-hit" cx="300.42" cy="218.21" r="13"></circle>
+<circle class="ma-dot" cx="300.42" cy="218.21" r="7.5"></circle>
+<circle class="ma-focus" cx="300.42" cy="218.21" r="11.5"></circle>
 </a>
-<a aria-describedby="ma-cs-phone-esg-note" aria-label="genderová rozmanitost a ESG: publikovaný odhad 0,28, korigovaný odhad 0,125 (−55 %)" class="ma-point ma-shrank" data-pct="-55" data-slug="esg" href="https://meta-analysis.cz/esg/" role="link" tabindex="0">
-<title>genderová rozmanitost a ESG: publikovaný odhad 0,28, korigovaný odhad 0,125 (−55 %)</title>
-<desc id="ma-cs-phone-esg-note">Přibližné srovnání; podrobnosti v odkazovaném článku.</desc>
-<circle class="ma-hit" cx="169.44" cy="210.6" r="13"></circle>
-<circle class="ma-dot" cx="169.44" cy="210.6" r="7.5"></circle>
-<circle class="ma-focus" cx="169.44" cy="210.6" r="11.5"></circle>
+<a aria-label="publikační zkreslení u přelévání přímých zahraničních investic: publikovaný odhad 0,27, korigovaný odhad 0,12 (−56 %)" class="ma-point ma-shrank" data-pct="-56" data-slug="spillovers_bias" href="https://meta-analysis.cz/spillovers_bias/" role="link" tabindex="0">
+<title>publikační zkreslení u přelévání přímých zahraničních investic: publikovaný odhad 0,27, korigovaný odhad 0,12 (−56 %)</title>
+<circle class="ma-hit" cx="190.44" cy="226.27" r="13"></circle>
+<circle class="ma-dot" cx="190.44" cy="226.27" r="7.5"></circle>
+<circle class="ma-focus" cx="190.44" cy="226.27" r="11.5"></circle>
 </a>
 <a aria-describedby="ma-cs-phone-gasoline_price-note" aria-label="cenová elasticita poptávky po benzinu: publikovaný odhad −0,691, korigovaný odhad −0,31 (−55 %)" class="ma-point ma-shrank" data-pct="-55" data-slug="gasoline_price" href="https://meta-analysis.cz/gasoline_price/" role="link" tabindex="0">
 <title>cenová elasticita poptávky po benzinu: publikovaný odhad −0,691, korigovaný odhad −0,31 (−55 %)</title>
 <desc id="ma-cs-phone-gasoline_price-note">Přibližné srovnání; podrobnosti v odkazovaném článku.</desc>
-<circle class="ma-hit" cx="142.94" cy="210.6" r="13"></circle>
-<circle class="ma-dot" cx="142.94" cy="210.6" r="7.5"></circle>
-<circle class="ma-focus" cx="142.94" cy="210.6" r="11.5"></circle>
+<circle class="ma-hit" cx="146.57" cy="228.96" r="13"></circle>
+<circle class="ma-dot" cx="146.57" cy="228.96" r="7.5"></circle>
+<circle class="ma-focus" cx="146.57" cy="228.96" r="11.5"></circle>
 </a>
 <a aria-describedby="ma-cs-phone-exercise-note" aria-label="fyzická aktivita a kognitivní schopnosti: publikovaný odhad 0,451, korigovaný odhad 0,208 (−54 %)" class="ma-point ma-shrank" data-pct="-54" data-slug="exercise" href="https://meta-analysis.cz/exercise/" role="link" tabindex="0">
 <title>fyzická aktivita a kognitivní schopnosti: publikovaný odhad 0,451, korigovaný odhad 0,208 (−54 %)</title>
 <desc id="ma-cs-phone-exercise-note">Přibližné srovnání; podrobnosti v odkazovaném článku.</desc>
-<circle class="ma-hit" cx="213.29" cy="212.88" r="13"></circle>
-<circle class="ma-dot" cx="213.29" cy="212.88" r="7.5"></circle>
-<circle class="ma-focus" cx="213.29" cy="212.88" r="11.5"></circle>
+<circle class="ma-hit" cx="120.21" cy="231.65" r="13"></circle>
+<circle class="ma-dot" cx="120.21" cy="231.65" r="7.5"></circle>
+<circle class="ma-focus" cx="120.21" cy="231.65" r="11.5"></circle>
+</a>
+<a aria-describedby="ma-cs-phone-esg-note" aria-label="genderová rozmanitost a ESG: publikovaný odhad 0,269, korigovaný odhad 0,125 (−54 %)" class="ma-point ma-shrank" data-pct="-54" data-slug="esg" href="https://meta-analysis.cz/esg/" role="link" tabindex="0">
+<title>genderová rozmanitost a ESG: publikovaný odhad 0,269, korigovaný odhad 0,125 (−54 %)</title>
+<desc id="ma-cs-phone-esg-note">Přibližné srovnání; podrobnosti v odkazovaném článku.</desc>
+<circle class="ma-hit" cx="226.96" cy="231.65" r="13"></circle>
+<circle class="ma-dot" cx="226.96" cy="231.65" r="7.5"></circle>
+<circle class="ma-focus" cx="226.96" cy="231.65" r="11.5"></circle>
 </a>
 <a aria-describedby="ma-cs-phone-climate-note" aria-label="klimatická citlivost: publikovaný odhad 3,27, korigovaný odhad 1,6 (−51 %)" class="ma-point ma-shrank" data-pct="-51" data-slug="climate" href="https://meta-analysis.cz/climate/" role="link" tabindex="0">
 <title>klimatická citlivost: publikovaný odhad 3,27, korigovaný odhad 1,6 (−51 %)</title>
 <desc id="ma-cs-phone-climate-note">Přibližné srovnání; podrobnosti v odkazovaném článku.</desc>
-<circle class="ma-hit" cx="118.06" cy="219.72" r="13"></circle>
-<circle class="ma-dot" cx="118.06" cy="219.72" r="7.5"></circle>
-<circle class="ma-focus" cx="118.06" cy="219.72" r="11.5"></circle>
-</a>
-<a aria-label="Frischova elasticita nabídky práce: publikovaný odhad 0,5, korigovaný odhad 0,25 (−50 %)" class="ma-point ma-shrank" data-pct="-50" data-slug="frisch" href="https://meta-analysis.cz/frisch/" role="link" tabindex="0">
-<title>Frischova elasticita nabídky práce: publikovaný odhad 0,5, korigovaný odhad 0,25 (−50 %)</title>
-<circle class="ma-hit" cx="91.66" cy="222" r="13"></circle>
-<circle class="ma-dot" cx="91.66" cy="222" r="7.5"></circle>
-<circle class="ma-focus" cx="91.66" cy="222" r="11.5"></circle>
+<circle class="ma-hit" cx="252.2" cy="239.71" r="13"></circle>
+<circle class="ma-dot" cx="252.2" cy="239.71" r="7.5"></circle>
+<circle class="ma-focus" cx="252.2" cy="239.71" r="11.5"></circle>
 </a>
 <a aria-describedby="ma-cs-phone-activism-note" aria-label="akcionářský aktivismus: publikovaný odhad 1,49, korigovaný odhad 0,75 (−50 %)" class="ma-point ma-shrank" data-pct="-50" data-slug="activism" href="https://meta-analysis.cz/activism/" role="link" tabindex="0">
 <title>akcionářský aktivismus: publikovaný odhad 1,49, korigovaný odhad 0,75 (−50 %)</title>
 <desc id="ma-cs-phone-activism-note">Přibližné srovnání; podrobnosti v odkazovaném článku.</desc>
-<circle class="ma-hit" cx="238.18" cy="222" r="13"></circle>
-<circle class="ma-dot" cx="238.18" cy="222" r="7.5"></circle>
-<circle class="ma-focus" cx="238.18" cy="222" r="11.5"></circle>
+<circle class="ma-hit" cx="169.41" cy="242.4" r="13"></circle>
+<circle class="ma-dot" cx="169.41" cy="242.4" r="7.5"></circle>
+<circle class="ma-focus" cx="169.41" cy="242.4" r="11.5"></circle>
+</a>
+<a aria-label="příjmová elasticita poptávky po vodě: publikovaný odhad 0,26, korigovaný odhad 0,15 (−42 %)" class="ma-point ma-shrank" data-pct="-42" data-slug="water" href="https://meta-analysis.cz/water/" role="link" tabindex="0">
+<title>příjmová elasticita poptávky po vodě: publikovaný odhad 0,26, korigovaný odhad 0,15 (−42 %)</title>
+<circle class="ma-hit" cx="153.93" cy="263.9" r="13"></circle>
+<circle class="ma-dot" cx="153.93" cy="263.9" r="7.5"></circle>
+<circle class="ma-focus" cx="153.93" cy="263.9" r="11.5"></circle>
 </a>
 <a aria-label="vliv hranic na obchod: publikovaný odhad 3,03, korigovaný odhad 1,76 (−42 %)" class="ma-point ma-shrank" data-pct="-42" data-slug="border" href="https://meta-analysis.cz/border/" role="link" tabindex="0">
 <title>vliv hranic na obchod: publikovaný odhad 3,03, korigovaný odhad 1,76 (−42 %)</title>
-<circle class="ma-hit" cx="176" cy="240.24" r="13"></circle>
-<circle class="ma-dot" cx="176" cy="240.24" r="7.5"></circle>
-<circle class="ma-focus" cx="176" cy="240.24" r="11.5"></circle>
-</a>
-<a aria-describedby="ma-cs-phone-water-note" aria-label="příjmová elasticita poptávky po vodě: publikovaný odhad 0,256, korigovaný odhad 0,15 (−42 %)" class="ma-point ma-shrank" data-pct="-42" data-slug="water" href="https://meta-analysis.cz/water/" role="link" tabindex="0">
-<title>příjmová elasticita poptávky po vodě: publikovaný odhad 0,256, korigovaný odhad 0,15 (−42 %)</title>
-<desc id="ma-cs-phone-water-note">Přibližné srovnání; podrobnosti v odkazovaném článku.</desc>
-<circle class="ma-hit" cx="149.5" cy="240.24" r="13"></circle>
-<circle class="ma-dot" cx="149.5" cy="240.24" r="7.5"></circle>
-<circle class="ma-focus" cx="149.5" cy="240.24" r="11.5"></circle>
+<circle class="ma-hit" cx="184.9" cy="263.9" r="13"></circle>
+<circle class="ma-dot" cx="184.9" cy="263.9" r="7.5"></circle>
+<circle class="ma-focus" cx="184.9" cy="263.9" r="11.5"></circle>
 </a>
 <a aria-describedby="ma-cs-phone-electricity-note" aria-label="cenová elasticita poptávky po elektřině: publikovaný odhad −0,267, korigovaný odhad −0,16 (−40 %)" class="ma-point ma-shrank" data-pct="-40" data-slug="electricity" href="https://meta-analysis.cz/electricity/" role="link" tabindex="0">
 <title>cenová elasticita poptávky po elektřině: publikovaný odhad −0,267, korigovaný odhad −0,16 (−40 %)</title>
 <desc id="ma-cs-phone-electricity-note">Přibližné srovnání; podrobnosti v odkazovaném článku.</desc>
-<circle class="ma-hit" cx="202.11" cy="244.8" r="13"></circle>
-<circle class="ma-dot" cx="202.11" cy="244.8" r="7.5"></circle>
-<circle class="ma-focus" cx="202.11" cy="244.8" r="11.5"></circle>
+<circle class="ma-hit" cx="210.85" cy="269.28" r="13"></circle>
+<circle class="ma-dot" cx="210.85" cy="269.28" r="7.5"></circle>
+<circle class="ma-focus" cx="210.85" cy="269.28" r="11.5"></circle>
 </a>
 <a aria-describedby="ma-cs-phone-incentives-note" aria-label="finanční pobídky: publikovaný odhad 0,051, korigovaný odhad 0,031 (−39 %)" class="ma-point ma-shrank" data-pct="-39" data-slug="incentives" href="https://meta-analysis.cz/incentives/" role="link" tabindex="0">
 <title>finanční pobídky: publikovaný odhad 0,051, korigovaný odhad 0,031 (−39 %)</title>
 <desc id="ma-cs-phone-incentives-note">Přibližné srovnání; podrobnosti v odkazovaném článku.</desc>
-<circle class="ma-hit" cx="123.9" cy="247.08" r="13"></circle>
-<circle class="ma-dot" cx="123.9" cy="247.08" r="7.5"></circle>
-<circle class="ma-focus" cx="123.9" cy="247.08" r="11.5"></circle>
+<circle class="ma-hit" cx="237.21" cy="271.97" r="13"></circle>
+<circle class="ma-dot" cx="237.21" cy="271.97" r="7.5"></circle>
+<circle class="ma-focus" cx="237.21" cy="271.97" r="11.5"></circle>
+</a>
+<a aria-label="záhada forwardové prémie: publikovaný odhad −0,507, korigovaný odhad 0,309 (−39 %). Korekce obrátila znaménko." class="ma-point ma-shrank" data-pct="-39" data-slug="forward" href="https://meta-analysis.cz/forward/" role="link" tabindex="0">
+<title>záhada forwardové prémie: publikovaný odhad −0,507, korigovaný odhad 0,309 (−39 %). Korekce obrátila znaménko.</title>
+<circle class="ma-hit" cx="128.68" cy="271.97" r="13"></circle>
+<g class="ma-flip"><circle class="ma-flip-ring" cx="128.68" cy="271.97" r="6.75" stroke-width="1.5"></circle><path class="ma-flip-fill" d="M 121.18 271.97 A 7.5 7.5 0 0 1 136.18 271.97 Z"></path></g>
+<circle class="ma-focus" cx="128.68" cy="271.97" r="11.5"></circle>
+</a>
+<a aria-describedby="ma-cs-phone-eis-note" aria-label="mezičasová substituce: publikovaný odhad 0,5, korigovaný odhad 0,33 (−34 %)" class="ma-point ma-shrank" data-pct="-34" data-slug="eis" href="https://meta-analysis.cz/eis/" role="link" tabindex="0">
+<title>mezičasová substituce: publikovaný odhad 0,5, korigovaný odhad 0,33 (−34 %)</title>
+<desc id="ma-cs-phone-eis-note">Přibližné srovnání; podrobnosti v odkazovaném článku.</desc>
+<circle class="ma-hit" cx="169.41" cy="285.41" r="13"></circle>
+<circle class="ma-dot" cx="169.41" cy="285.41" r="7.5"></circle>
+<circle class="ma-focus" cx="169.41" cy="285.41" r="11.5"></circle>
 </a>
 <a aria-describedby="ma-cs-phone-inflation-note" aria-label="optimální inflace: publikovaný odhad 0,74, korigovaný odhad 0,61 (−18 %)" class="ma-point ma-shrank" data-pct="-18" data-slug="inflation" href="https://meta-analysis.cz/inflation/" role="link" tabindex="0">
 <title>optimální inflace: publikovaný odhad 0,74, korigovaný odhad 0,61 (−18 %)</title>
 <desc id="ma-cs-phone-inflation-note">Přibližné srovnání; podrobnosti v odkazovaném článku.</desc>
-<circle class="ma-hit" cx="176" cy="294.96" r="13"></circle>
-<circle class="ma-dot" cx="176" cy="294.96" r="7.5"></circle>
-<circle class="ma-focus" cx="176" cy="294.96" r="11.5"></circle>
+<circle class="ma-hit" cx="176" cy="328.42" r="13"></circle>
+<circle class="ma-dot" cx="176" cy="328.42" r="7.5"></circle>
+<circle class="ma-focus" cx="176" cy="328.42" r="11.5"></circle>
 </a>
 <a aria-describedby="ma-cs-phone-class-note" aria-label="velikost školní třídy: publikovaný odhad −0,25, korigovaný odhad −0,21 (−16 %)" class="ma-point ma-shrank" data-pct="-16" data-slug="class" href="https://meta-analysis.cz/class/" role="link" tabindex="0">
 <title>velikost školní třídy: publikovaný odhad −0,25, korigovaný odhad −0,21 (−16 %)</title>
 <desc id="ma-cs-phone-class-note">Přibližné srovnání; podrobnosti v odkazovaném článku.</desc>
-<circle class="ma-hit" cx="149.89" cy="299.52" r="13"></circle>
-<circle class="ma-dot" cx="149.89" cy="299.52" r="7.5"></circle>
-<circle class="ma-focus" cx="149.89" cy="299.52" r="11.5"></circle>
+<circle class="ma-hit" cx="150.05" cy="333.79" r="13"></circle>
+<circle class="ma-dot" cx="150.05" cy="333.79" r="7.5"></circle>
+<circle class="ma-focus" cx="150.05" cy="333.79" r="11.5"></circle>
 </a>
 <a aria-label="zpoždění účinku měnové politiky: publikovaný odhad 33,5, korigovaný odhad 29,2 (−13 %)" class="ma-point ma-shrank" data-pct="-13" data-slug="lags" href="https://meta-analysis.cz/lags/" role="link" tabindex="0">
 <title>zpoždění účinku měnové politiky: publikovaný odhad 33,5, korigovaný odhad 29,2 (−13 %)</title>
-<circle class="ma-hit" cx="199.92" cy="306.36" r="13"></circle>
-<circle class="ma-dot" cx="199.92" cy="306.36" r="7.5"></circle>
-<circle class="ma-focus" cx="199.92" cy="306.36" r="11.5"></circle>
+<circle class="ma-hit" cx="198.84" cy="341.86" r="13"></circle>
+<circle class="ma-dot" cx="198.84" cy="341.86" r="7.5"></circle>
+<circle class="ma-focus" cx="198.84" cy="341.86" r="11.5"></circle>
 </a>
 <a aria-describedby="ma-cs-phone-hedge-note" aria-label="alfa hedgeových fondů: publikovaný odhad 0,36, korigovaný odhad 0,335 (−7 %)" class="ma-point ma-shrank" data-pct="-7" data-slug="hedge" href="https://meta-analysis.cz/hedge/" role="link" tabindex="0">
 <title>alfa hedgeových fondů: publikovaný odhad 0,36, korigovaný odhad 0,335 (−7 %)</title>
 <desc id="ma-cs-phone-hedge-note">Přibližné srovnání; podrobnosti v odkazovaném článku.</desc>
-<circle class="ma-hit" cx="167.44" cy="320.04" r="13"></circle>
-<circle class="ma-dot" cx="167.44" cy="320.04" r="7.5"></circle>
-<circle class="ma-focus" cx="167.44" cy="320.04" r="11.5"></circle>
+<circle class="ma-hit" cx="176" cy="357.98" r="13"></circle>
+<circle class="ma-dot" cx="176" cy="357.98" r="7.5"></circle>
+<circle class="ma-focus" cx="176" cy="357.98" r="11.5"></circle>
 </a>
-<a aria-label="ztráty ve vzdělávání během covidu: publikovaný odhad −0,127, korigovaný odhad −0,12 (−5 %)" class="ma-point ma-shrank" data-pct="-5" data-slug="learning" href="https://meta-analysis.cz/learning/" role="link" tabindex="0">
-<title>ztráty ve vzdělávání během covidu: publikovaný odhad −0,127, korigovaný odhad −0,12 (−5 %)</title>
-<circle class="ma-hit" cx="141.34" cy="324.6" r="13"></circle>
-<circle class="ma-dot" cx="141.34" cy="324.6" r="7.5"></circle>
-<circle class="ma-focus" cx="141.34" cy="324.6" r="11.5"></circle>
+<a aria-label="ztráty ve vzdělávání během covidu: publikovaný odhad −0,126, korigovaný odhad −0,12 (−5 %)" class="ma-point ma-shrank" data-pct="-5" data-slug="learning" href="https://meta-analysis.cz/learning/" role="link" tabindex="0">
+<title>ztráty ve vzdělávání během covidu: publikovaný odhad −0,126, korigovaný odhad −0,12 (−5 %)</title>
+<circle class="ma-hit" cx="150.05" cy="363.36" r="13"></circle>
+<circle class="ma-dot" cx="150.05" cy="363.36" r="7.5"></circle>
+<circle class="ma-focus" cx="150.05" cy="363.36" r="11.5"></circle>
 </a>
 <a aria-describedby="ma-cs-phone-house_prices-note" aria-label="ceny nemovitostí: publikovaný odhad −1,2, korigovaný odhad −1,154 (−4 %)" class="ma-point ma-shrank" data-pct="-4" data-slug="house_prices" href="https://meta-analysis.cz/house_prices/" role="link" tabindex="0">
 <title>ceny nemovitostí: publikovaný odhad −1,2, korigovaný odhad −1,154 (−4 %)</title>
 <desc id="ma-cs-phone-house_prices-note">Přibližné srovnání; podrobnosti v odkazovaném článku.</desc>
-<circle class="ma-hit" cx="216.69" cy="326.88" r="13"></circle>
-<circle class="ma-dot" cx="216.69" cy="326.88" r="7.5"></circle>
-<circle class="ma-focus" cx="216.69" cy="326.88" r="11.5"></circle>
+<circle class="ma-hit" cx="209.66" cy="366.05" r="13"></circle>
+<circle class="ma-dot" cx="209.66" cy="366.05" r="7.5"></circle>
+<circle class="ma-focus" cx="209.66" cy="366.05" r="11.5"></circle>
 </a>
 <a aria-label="determinanty přelévání přímých zahraničních investic: publikovaný odhad −0,002, korigovaný odhad 0,021 (0 %). Zdrojová studie nenašla publikační zkreslení, které by stálo za korekci; bod je proto umístěn na nule." class="ma-point ma-unchanged" data-pct="0" data-slug="bma" href="https://meta-analysis.cz/bma/" role="link" tabindex="0">
 <title>determinanty přelévání přímých zahraničních investic: publikovaný odhad −0,002, korigovaný odhad 0,021 (0 %). Zdrojová studie nenašla publikační zkreslení, které by stálo za korekci; bod je proto umístěn na nule.</title>
-<circle class="ma-hit" cx="188.6" cy="336" r="13"></circle>
-<circle class="ma-dot" cx="188.6" cy="336" r="7.5"></circle>
-<circle class="ma-focus" cx="188.6" cy="336" r="11.5"></circle>
+<circle class="ma-hit" cx="127.21" cy="376.8" r="13"></circle>
+<circle class="ma-dot" cx="127.21" cy="376.8" r="7.5"></circle>
+<circle class="ma-focus" cx="127.21" cy="376.8" r="11.5"></circle>
 </a>
 <a aria-label="tvorba spotřebních návyků: publikovaný odhad 0,4, korigovaný odhad 0,4 (0 %). Zdrojová studie nenašla publikační zkreslení, které by stálo za korekci; bod je proto umístěn na nule." class="ma-point ma-unchanged" data-pct="0" data-slug="habits" href="https://meta-analysis.cz/habits/" role="link" tabindex="0">
 <title>tvorba spotřebních návyků: publikovaný odhad 0,4, korigovaný odhad 0,4 (0 %). Zdrojová studie nenašla publikační zkreslení, které by stálo za korekci; bod je proto umístěn na nule.</title>
-<circle class="ma-hit" cx="117.41" cy="336" r="13"></circle>
-<circle class="ma-dot" cx="117.41" cy="336" r="7.5"></circle>
-<circle class="ma-focus" cx="117.41" cy="336" r="11.5"></circle>
-</a>
-<a aria-label="záhada forwardové prémie: publikovaný odhad −0,602, korigovaný odhad 0,611 (+1 %). Korekce obrátila znaménko." class="ma-point ma-grew" data-pct="1" data-slug="forward" href="https://meta-analysis.cz/forward/" role="link" tabindex="0">
-<title>záhada forwardové prémie: publikovaný odhad −0,602, korigovaný odhad 0,611 (+1 %). Korekce obrátila znaménko.</title>
-<circle class="ma-hit" cx="240.62" cy="338.28" r="13"></circle>
-<circle class="ma-dot" cx="240.62" cy="338.28" r="7.5"></circle>
-<circle class="ma-focus" cx="240.62" cy="338.28" r="11.5"></circle>
+<circle class="ma-hit" cx="233.88" cy="376.8" r="13"></circle>
+<circle class="ma-dot" cx="233.88" cy="376.8" r="7.5"></circle>
+<circle class="ma-focus" cx="233.88" cy="376.8" r="11.5"></circle>
 </a>
 <a aria-describedby="ma-cs-phone-spillovers-note" aria-label="vertikální přelévání přímých zahraničních investic: publikovaný odhad 0,88, korigovaný odhad 0,94 (+7 %)" class="ma-point ma-grew" data-pct="7" data-slug="spillovers" href="https://meta-analysis.cz/spillovers/" role="link" tabindex="0">
 <title>vertikální přelévání přímých zahraničních investic: publikovaný odhad 0,88, korigovaný odhad 0,94 (+7 %)</title>
 <desc id="ma-cs-phone-spillovers-note">Přibližné srovnání; podrobnosti v odkazovaném článku.</desc>
-<circle class="ma-hit" cx="167.44" cy="351.96" r="13"></circle>
-<circle class="ma-dot" cx="167.44" cy="351.96" r="7.5"></circle>
-<circle class="ma-focus" cx="167.44" cy="351.96" r="11.5"></circle>
+<circle class="ma-hit" cx="176" cy="395.62" r="13"></circle>
+<circle class="ma-dot" cx="176" cy="395.62" r="7.5"></circle>
+<circle class="ma-focus" cx="176" cy="395.62" r="11.5"></circle>
 </a>
 <a aria-describedby="ma-cs-phone-finance_growth-note" aria-label="finanční rozvoj a hospodářský růst: publikovaný odhad 0,15, korigovaný odhad 0,199 (+33 %)" class="ma-point ma-grew" data-pct="33" data-slug="finance_growth" href="https://meta-analysis.cz/finance_growth/" role="link" tabindex="0">
 <title>finanční rozvoj a hospodářský růst: publikovaný odhad 0,15, korigovaný odhad 0,199 (+33 %)</title>
 <desc id="ma-cs-phone-finance_growth-note">Přibližné srovnání; podrobnosti v odkazovaném článku.</desc>
-<circle class="ma-hit" cx="176" cy="411.24" r="13"></circle>
-<circle class="ma-dot" cx="176" cy="411.24" r="7.5"></circle>
-<circle class="ma-focus" cx="176" cy="411.24" r="11.5"></circle>
+<circle class="ma-hit" cx="176" cy="465.5" r="13"></circle>
+<circle class="ma-dot" cx="176" cy="465.5" r="7.5"></circle>
+<circle class="ma-focus" cx="176" cy="465.5" r="11.5"></circle>
 </a>
 <a aria-label="substituce domácích a přistěhovalých pracovníků: publikovaný odhad 13, korigovaný odhad 22 (+69 %)" class="ma-point ma-grew" data-pct="69" data-slug="migrant" href="https://meta-analysis.cz/migrant/" role="link" tabindex="0">
 <title>substituce domácích a přistěhovalých pracovníků: publikovaný odhad 13, korigovaný odhad 22 (+69 %)</title>
-<circle class="ma-hit" cx="176" cy="493.32" r="13"></circle>
-<circle class="ma-dot" cx="176" cy="493.32" r="7.5"></circle>
-<circle class="ma-focus" cx="176" cy="493.32" r="11.5"></circle>
+<circle class="ma-hit" cx="176" cy="562.27" r="13"></circle>
+<circle class="ma-dot" cx="176" cy="562.27" r="7.5"></circle>
+<circle class="ma-focus" cx="176" cy="562.27" r="11.5"></circle>
 </a>
 <a aria-label="konkurence mezi bankami: publikovaný odhad −0,012, korigovaný odhad 0,022 (+83 %). Korekce obrátila znaménko." class="ma-point ma-grew" data-pct="83" data-slug="competition" href="https://meta-analysis.cz/competition/" role="link" tabindex="0">
 <title>konkurence mezi bankami: publikovaný odhad −0,012, korigovaný odhad 0,022 (+83 %). Korekce obrátila znaménko.</title>
-<circle class="ma-hit" cx="176" cy="525.24" r="13"></circle>
-<circle class="ma-dot" cx="176" cy="525.24" r="7.5"></circle>
-<circle class="ma-focus" cx="176" cy="525.24" r="11.5"></circle>
+<circle class="ma-hit" cx="176" cy="599.9" r="13"></circle>
+<g class="ma-flip"><circle class="ma-flip-ring" cx="176" cy="599.9" r="6.75" stroke-width="1.5"></circle><path class="ma-flip-fill" d="M 168.5 599.9 A 7.5 7.5 0 0 1 183.5 599.9 Z"></path></g>
+<circle class="ma-focus" cx="176" cy="599.9" r="11.5"></circle>
 </a>
 <a aria-label="substituce kvalifikované a nekvalifikované práce: publikovaný odhad 1,8, korigovaný odhad 4 (+122 %)" class="ma-point ma-grew" data-pct="122" data-slug="skill" href="https://meta-analysis.cz/skill/" role="link" tabindex="0">
 <title>substituce kvalifikované a nekvalifikované práce: publikovaný odhad 1,8, korigovaný odhad 4 (+122 %)</title>
-<circle class="ma-hit" cx="176" cy="614.16" r="13"></circle>
-<circle class="ma-dot" cx="176" cy="614.16" r="7.5"></circle>
-<circle class="ma-focus" cx="176" cy="614.16" r="11.5"></circle>
+<circle class="ma-hit" cx="176" cy="704.74" r="13"></circle>
+<circle class="ma-dot" cx="176" cy="704.74" r="7.5"></circle>
+<circle class="ma-focus" cx="176" cy="704.74" r="11.5"></circle>
 </a>
 <a aria-describedby="ma-cs-phone-students-note" aria-label="práce při studiu: publikovaný odhad −0,017, korigovaný odhad −0,038 (+124 %)" class="ma-point ma-grew" data-pct="124" data-slug="students" href="https://meta-analysis.cz/students/" role="link" tabindex="0">
 <title>práce při studiu: publikovaný odhad −0,017, korigovaný odhad −0,038 (+124 %)</title>
 <desc id="ma-cs-phone-students-note">Přibližné srovnání; podrobnosti v odkazovaném článku.</desc>
-<circle class="ma-hit" cx="149.89" cy="618.72" r="13"></circle>
-<circle class="ma-dot" cx="149.89" cy="618.72" r="7.5"></circle>
-<circle class="ma-focus" cx="149.89" cy="618.72" r="11.5"></circle>
+<circle class="ma-hit" cx="150.05" cy="710.11" r="13"></circle>
+<circle class="ma-dot" cx="150.05" cy="710.11" r="7.5"></circle>
+<circle class="ma-focus" cx="150.05" cy="710.11" r="11.5"></circle>
 </a>
 <a aria-label="Armingtonova elasticita: publikovaný odhad 1,56, korigovaný odhad 3,8 (+144 %)" class="ma-point ma-grew" data-pct="144" data-slug="armington" href="https://meta-analysis.cz/armington/" role="link" tabindex="0">
 <title>Armingtonova elasticita: publikovaný odhad 1,56, korigovaný odhad 3,8 (+144 %)</title>
-<circle class="ma-hit" cx="176" cy="664.32" r="13"></circle>
-<circle class="ma-dot" cx="176" cy="664.32" r="7.5"></circle>
-<circle class="ma-focus" cx="176" cy="664.32" r="11.5"></circle>
+<circle class="ma-hit" cx="176" cy="763.87" r="13"></circle>
+<circle class="ma-dot" cx="176" cy="763.87" r="7.5"></circle>
+<circle class="ma-focus" cx="176" cy="763.87" r="11.5"></circle>
 </a>
 <a aria-label="cenová záhada: publikovaný odhad −0,067, korigovaný odhad −0,331 (+394 %). Srovnání závisí na časovém horizontu." class="ma-point ma-grew" data-pct="394" data-slug="price_puzzle" href="https://meta-analysis.cz/price_puzzle/" role="link" tabindex="0">
 <title>cenová záhada: publikovaný odhad −0,067, korigovaný odhad −0,331 (+394 %). Srovnání závisí na časovém horizontu.</title>
-<circle class="ma-hit" cx="104" cy="723" r="13"></circle>
-<path class="ma-chevron" d="M 100 740 l 4 4 4 -4"></path>
-<text class="ma-off-value" text-anchor="middle" x="104" y="770">+394 %</text>
-<circle class="ma-dot" cx="104" cy="723" r="7.5"></circle>
-<circle class="ma-focus" cx="104" cy="723" r="11.5"></circle>
+<circle class="ma-hit" cx="104" cy="825" r="13"></circle>
+<path class="ma-chevron" d="M 100 842 l 4 4 4 -4"></path>
+<text class="ma-off-value" text-anchor="middle" x="104" y="872">+394 %</text>
+<circle class="ma-dot" cx="104" cy="825" r="7.5"></circle>
+<circle class="ma-focus" cx="104" cy="825" r="11.5"></circle>
 </a>
 <a aria-label="strukturální reformy: publikovaný odhad −0,052, korigovaný odhad −0,38 (+631 %). Malý výchozí odhad pro srovnání." class="ma-point ma-grew" data-pct="631" data-slug="reforms" href="https://meta-analysis.cz/reforms/" role="link" tabindex="0">
 <title>strukturální reformy: publikovaný odhad −0,052, korigovaný odhad −0,38 (+631 %). Malý výchozí odhad pro srovnání.</title>
-<circle class="ma-hit" cx="176" cy="723" r="13"></circle>
-<path class="ma-chevron" d="M 172 740 l 4 4 4 -4"></path>
-<text class="ma-off-value" text-anchor="middle" x="176" y="770">+631 %</text>
-<circle class="ma-dot" cx="176" cy="723" r="7.5"></circle>
-<circle class="ma-focus" cx="176" cy="723" r="11.5"></circle>
+<circle class="ma-hit" cx="176" cy="825" r="13"></circle>
+<path class="ma-chevron" d="M 172 842 l 4 4 4 -4"></path>
+<text class="ma-off-value" text-anchor="middle" x="176" y="872">+631 %</text>
+<circle class="ma-dot" cx="176" cy="825" r="7.5"></circle>
+<circle class="ma-focus" cx="176" cy="825" r="11.5"></circle>
 </a>
 <a aria-label="vliv přímých zahraničních investic na produktivitu v Česku: publikovaný odhad −0,119, korigovaný odhad 1,1 (+826 %). Částečně jde o projekci do roku 2018. Korekce obrátila znaménko." class="ma-point ma-grew" data-pct="826" data-slug="fdi" href="https://meta-analysis.cz/fdi/" role="link" tabindex="0">
 <title>vliv přímých zahraničních investic na produktivitu v Česku: publikovaný odhad −0,119, korigovaný odhad 1,1 (+826 %). Částečně jde o projekci do roku 2018. Korekce obrátila znaménko.</title>
-<circle class="ma-hit" cx="248" cy="723" r="13"></circle>
-<path class="ma-chevron" d="M 244 740 l 4 4 4 -4"></path>
-<text class="ma-off-value" text-anchor="middle" x="248" y="770">+826 %</text>
-<circle class="ma-dot" cx="248" cy="723" r="7.5"></circle>
-<circle class="ma-focus" cx="248" cy="723" r="11.5"></circle>
+<circle class="ma-hit" cx="248" cy="825" r="13"></circle>
+<path class="ma-chevron" d="M 244 842 l 4 4 4 -4"></path>
+<text class="ma-off-value" text-anchor="middle" x="248" y="872">+826 %</text>
+<g class="ma-flip"><circle class="ma-flip-ring" cx="248" cy="825" r="6.75" stroke-width="1.5"></circle><path class="ma-flip-fill" d="M 240.5 825 A 7.5 7.5 0 0 1 255.5 825 Z"></path></g>
+<circle class="ma-focus" cx="248" cy="825" r="11.5"></circle>
 </a>
-</svg><figcaption>Každý bod je jedna meta-analýza. Většina odhadů se zmenší (medián −42 %), některé se zvětší. <a href="https://meta-analysis.cz/results/">Všechny výsledky a poznámky: <span class="nowrap">meta-analysis.cz/results</span>.</a></figcaption>
+</g>
+</svg><figcaption>Každý bod je jedna meta-analýza. Většina odhadů se zmenší (medián −46 %), některé se zvětší. <a href="https://meta-analysis.cz/results/">Všechny výsledky a poznámky: <span class="nowrap">meta-analysis.cz/results</span>.</a></figcaption>
 </figure>
 </section>
 <section aria-labelledby="commentary-title" class="research commentary">
